@@ -49,12 +49,21 @@ android {
     namespace = "com.example.agent"
     compileSdk = 35
 
+    // Один и тот же ключ в каждой сборке: обновление ставится поверх старой версии
+    signingConfigs {
+        getByName("debug") {
+            storeFile = file("jai.keystore")
+            storePassword = "android"
+            keyAlias = "jai"
+            keyPassword = "android"
+        }
+    }
     defaultConfig {
         applicationId = "com.example.agent"
         minSdk = 26
         targetSdk = 35
-        versionCode = 4
-        versionName = "2.2"
+        versionCode = 5
+        versionName = "2.2.1"
         ndk { abiFilters += "arm64-v8a" }
         externalNativeBuild { cmake { arguments += "-DCMAKE_BUILD_TYPE=Release" } }
     }
@@ -81,6 +90,56 @@ dependencies {
     implementation("org.jetbrains.kotlinx:kotlinx-coroutines-android:1.8.1")
 }
 EOF
+
+# Постоянный ключ подписи JAI. Не менять, иначе новые сборки не встанут поверх старых.
+base64 -d > "$PROJECT_DIR/app/jai.keystore" << 'KEY'
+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
+DYEWGoW92jULAgInEA==
+KEY
 
 cat << 'EOF' > "$MAIN/AndroidManifest.xml"
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
