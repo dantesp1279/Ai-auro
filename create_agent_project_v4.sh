@@ -62,8 +62,8 @@ android {
         applicationId = "com.example.agent"
         minSdk = 26
         targetSdk = 35
-        versionCode = 5
-        versionName = "2.2.1"
+        versionCode = 6
+        versionName = "2.3"
         ndk { abiFilters += "arm64-v8a" }
         externalNativeBuild { cmake { arguments += "-DCMAKE_BUILD_TYPE=Release" } }
     }
@@ -163,6 +163,8 @@ cat << 'EOF' > "$MAIN/AndroidManifest.xml"
         android:name=".AgentApp"
         android:largeHeap="true"
         android:label="JAI"
+        android:icon="@mipmap/ic_launcher"
+        android:roundIcon="@mipmap/ic_launcher"
         android:theme="@android:style/Theme.DeviceDefault.NoActionBar">
         <activity
             android:name=".MainActivity"
@@ -177,6 +179,102 @@ cat << 'EOF' > "$MAIN/AndroidManifest.xml"
         </activity>
     </application>
 </manifest>
+EOF
+
+# Иконка приложения
+mkdir -p "$MAIN/res/drawable" "$MAIN/res/mipmap-anydpi-v26"
+cat << 'EOF' > "$MAIN/res/drawable/ic_launcher_background.xml"
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:aapt="http://schemas.android.com/aapt"
+    android:width="108dp" android:height="108dp"
+    android:viewportWidth="108" android:viewportHeight="108">
+    <path android:pathData="M0,0h108v108h-108z">
+        <aapt:attr name="android:fillColor">
+            <gradient android:type="radial" android:centerX="54" android:centerY="54" android:gradientRadius="76">
+                <item android:offset="0" android:color="#FF2C1D63" />
+                <item android:offset="0.55" android:color="#FF120D30" />
+                <item android:offset="1" android:color="#FF05060F" />
+            </gradient>
+        </aapt:attr>
+    </path>
+    <path android:pathData="M19.10,24.00a0.9,0.9 0 1,0 1.8,0a0.9,0.9 0 1,0 -1.8,0z" android:fillColor="#CCFFFFFF" />
+    <path android:pathData="M83.30,18.00a0.7,0.7 0 1,0 1.4,0a0.7,0.7 0 1,0 -1.4,0z" android:fillColor="#99FFFFFF" />
+    <path android:pathData="M91.00,70.00a1.0,1.0 0 1,0 2.0,0a1.0,1.0 0 1,0 -2.0,0z" android:fillColor="#B3BFD8FF" />
+    <path android:pathData="M15.30,78.00a0.7,0.7 0 1,0 1.4,0a0.7,0.7 0 1,0 -1.4,0z" android:fillColor="#99FFFFFF" />
+    <path android:pathData="M69.20,92.00a0.8,0.8 0 1,0 1.6,0a0.8,0.8 0 1,0 -1.6,0z" android:fillColor="#80FFFFFF" />
+    <path android:pathData="M33.40,12.00a0.6,0.6 0 1,0 1.2,0a0.6,0.6 0 1,0 -1.2,0z" android:fillColor="#80BFD8FF" />
+</vector>
+EOF
+cat << 'EOF' > "$MAIN/res/drawable/ic_launcher_foreground.xml"
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:aapt="http://schemas.android.com/aapt"
+    android:width="108dp" android:height="108dp"
+    android:viewportWidth="108" android:viewportHeight="108">
+    <path android:pathData="M27.00,54.00a27,27 0 1,0 54,0a27,27 0 1,0 -54,0z">
+        <aapt:attr name="android:fillColor">
+            <gradient android:type="radial" android:centerX="54" android:centerY="54" android:gradientRadius="27">
+                <item android:offset="0" android:color="#CC8A6BFF" />
+                <item android:offset="0.5" android:color="#557C5CFF" />
+                <item android:offset="1" android:color="#007C5CFF" />
+            </gradient>
+        </aapt:attr>
+    </path>
+    <group android:rotation="0" android:pivotX="54" android:pivotY="54">
+        <path android:pathData="M23,54a31,11.5 0 1,0 62,0a31,11.5 0 1,0 -62,0" android:strokeColor="#3322C3E6" android:strokeWidth="4.6" />
+        <path android:pathData="M23,54a31,11.5 0 1,0 62,0a31,11.5 0 1,0 -62,0" android:strokeColor="#FF22C3E6" android:strokeWidth="1.7" />
+        <path android:pathData="M78.80,54.00a5.2,5.2 0 1,0 10.4,0a5.2,5.2 0 1,0 -10.4,0z" android:fillColor="#5522C3E6" />
+        <path android:pathData="M80.90,54.00a3.1,3.1 0 1,0 6.2,0a3.1,3.1 0 1,0 -6.2,0z" android:fillColor="#FFFFFFFF" />
+    </group>
+    <group android:rotation="60" android:pivotX="54" android:pivotY="54">
+        <path android:pathData="M23,54a31,11.5 0 1,0 62,0a31,11.5 0 1,0 -62,0" android:strokeColor="#339D7CFF" android:strokeWidth="4.6" />
+        <path android:pathData="M23,54a31,11.5 0 1,0 62,0a31,11.5 0 1,0 -62,0" android:strokeColor="#FF9D7CFF" android:strokeWidth="1.7" />
+        <path android:pathData="M18.80,54.00a5.2,5.2 0 1,0 10.4,0a5.2,5.2 0 1,0 -10.4,0z" android:fillColor="#559D7CFF" />
+        <path android:pathData="M20.90,54.00a3.1,3.1 0 1,0 6.2,0a3.1,3.1 0 1,0 -6.2,0z" android:fillColor="#FFFFFFFF" />
+    </group>
+    <group android:rotation="-60" android:pivotX="54" android:pivotY="54">
+        <path android:pathData="M23,54a31,11.5 0 1,0 62,0a31,11.5 0 1,0 -62,0" android:strokeColor="#33FF6FC8" android:strokeWidth="4.6" />
+        <path android:pathData="M23,54a31,11.5 0 1,0 62,0a31,11.5 0 1,0 -62,0" android:strokeColor="#FFFF6FC8" android:strokeWidth="1.7" />
+        <path android:pathData="M70.80,61.80a5.2,5.2 0 1,0 10.4,0a5.2,5.2 0 1,0 -10.4,0z" android:fillColor="#55FF6FC8" />
+        <path android:pathData="M72.90,61.80a3.1,3.1 0 1,0 6.2,0a3.1,3.1 0 1,0 -6.2,0z" android:fillColor="#FFFFFFFF" />
+    </group>
+    <path android:pathData="M41.50,54.00a12.5,12.5 0 1,0 25.0,0a12.5,12.5 0 1,0 -25.0,0z">
+        <aapt:attr name="android:fillColor">
+            <gradient android:type="radial" android:centerX="54" android:centerY="54" android:gradientRadius="12.5">
+                <item android:offset="0" android:color="#FFFFFFFF" />
+                <item android:offset="0.45" android:color="#FFCDB8FF" />
+                <item android:offset="0.8" android:color="#FF7C5CFF" />
+                <item android:offset="1" android:color="#007C5CFF" />
+            </gradient>
+        </aapt:attr>
+    </path>
+</vector>
+EOF
+cat << 'EOF' > "$MAIN/res/drawable/ic_launcher_monochrome.xml"
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:aapt="http://schemas.android.com/aapt"
+    android:width="108dp" android:height="108dp"
+    android:viewportWidth="108" android:viewportHeight="108">
+    <group android:rotation="0" android:pivotX="54" android:pivotY="54">
+        <path android:pathData="M23,54a31,11.5 0 1,0 62,0a31,11.5 0 1,0 -62,0" android:strokeColor="#FFFFFFFF" android:strokeWidth="1.7" />
+        <path android:pathData="M80.90,54.00a3.1,3.1 0 1,0 6.2,0a3.1,3.1 0 1,0 -6.2,0z" android:fillColor="#FFFFFFFF" />
+    </group>
+    <group android:rotation="60" android:pivotX="54" android:pivotY="54">
+        <path android:pathData="M23,54a31,11.5 0 1,0 62,0a31,11.5 0 1,0 -62,0" android:strokeColor="#FFFFFFFF" android:strokeWidth="1.7" />
+        <path android:pathData="M20.90,54.00a3.1,3.1 0 1,0 6.2,0a3.1,3.1 0 1,0 -6.2,0z" android:fillColor="#FFFFFFFF" />
+    </group>
+    <group android:rotation="-60" android:pivotX="54" android:pivotY="54">
+        <path android:pathData="M23,54a31,11.5 0 1,0 62,0a31,11.5 0 1,0 -62,0" android:strokeColor="#FFFFFFFF" android:strokeWidth="1.7" />
+        <path android:pathData="M72.90,61.80a3.1,3.1 0 1,0 6.2,0a3.1,3.1 0 1,0 -6.2,0z" android:fillColor="#FFFFFFFF" />
+    </group>
+    <path android:pathData="M46.00,54.00a8,8 0 1,0 16,0a8,8 0 1,0 -16,0z" android:fillColor="#FFFFFFFF" />
+</vector>
+EOF
+cat << 'EOF' > "$MAIN/res/mipmap-anydpi-v26/ic_launcher.xml"
+<adaptive-icon xmlns:android="http://schemas.android.com/apk/res/android">
+    <background android:drawable="@drawable/ic_launcher_background" />
+    <foreground android:drawable="@drawable/ic_launcher_foreground" />
+    <monochrome android:drawable="@drawable/ic_launcher_monochrome" />
+</adaptive-icon>
 EOF
 
 cat << 'EOF' > "$PKG/Memory.kt"
@@ -859,6 +957,10 @@ class Agent(
         appendLine(CORE)
         appendLine("Тебя зовут ${settings.value.name}. Сегодня ${today()}. $length")
         appendLine(settings.value.gender)
+        appendLine(
+            "Приложение само делает картинки, схемы и правит фото по командам: «нарисуй …», «сделай схему …», " +
+                "«сделай диаграмму …», «сделай фото чёрно-белым». Если просят такое другими словами, подскажи команду."
+        )
         var left = limit
         knowledge.forEach {
             val line = "- [${it.kind}] ${if (it.kind == "doc") "из «${it.source}»: " else ""}${it.text}"
@@ -1216,17 +1318,19 @@ class MainActivity : ComponentActivity() {
         val app = application as AgentApp
         setContent {
             val settings by app.settings.state.collectAsState()
-            val dark = when (settings.theme) {
+            val system = isSystemInDarkTheme()
+            // Галактика и Млечный путь — ночное небо, светлыми они не бывают
+            val dark = settings.skin == 1 || settings.skin == 2 || when (settings.theme) {
                 1 -> true
                 2 -> false
-                else -> isSystemInDarkTheme()
+                else -> system
             }
             LaunchedEffect(dark) {
                 val style = if (dark) SystemBarStyle.dark(Color.TRANSPARENT)
                 else SystemBarStyle.light(Color.TRANSPARENT, Color.TRANSPARENT)
                 enableEdgeToEdge(style, style)
             }
-            AgentTheme(dark) { ChatScreen(app) }
+            AgentTheme(dark, settings.skin) { ChatScreen(app) }
         }
     }
 }
@@ -1245,6 +1349,7 @@ package com.example.agent
 
 import android.net.Uri
 import android.os.StatFs
+import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.CompletableDeferred
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.MutableSharedFlow
@@ -1353,6 +1458,7 @@ class ChatController(private val app: AgentApp) {
         app.stopSpeaking()
         add(text.trim(), fromUser = true)
         signal(CoreEvent.SEND)
+        Studio.detect(text, recentPhoto() != null)?.let { return studio(it, text.trim()) }
         task("Думаю", CoreMode.THINKING) {
             _state.update { it.copy(canStop = true) }
             prepare()
@@ -1395,6 +1501,109 @@ class ChatController(private val app: AgentApp) {
             signal(CoreEvent.ANSWER)
             app.speak(reply)
         }
+    }
+
+    private fun recentPhoto(): File? = app.memory.recent(8).lastOrNull { it.media.endsWith(".jpg") }
+        ?.media?.let { File(it) }?.takeIf { it.isFile }
+
+    /** Схемы, картинки и правка фото по просьбе из чата. Результат появляется прямо в ленте. */
+    private fun studio(job: Studio.Job, said: String?) {
+        val status = when (job) {
+            is Studio.Job.Photo -> "Редактирую фото"
+            is Studio.Job.Chart -> "Строю схему"
+            is Studio.Job.Picture -> "Рисую"
+        }
+        task(status, if (job is Studio.Job.Photo) CoreMode.LEARNING else CoreMode.THINKING) {
+            _state.update { it.copy(canStop = true) }
+            if (said != null) app.memory.saveMessage("user", said)
+            val (bytes, reply) = when (job) {
+                is Studio.Job.Photo -> edit(job)
+                is Studio.Job.Chart -> chart(job)
+                is Studio.Job.Picture -> picture(job)
+            }
+            if (stopped) {
+                add("Остановлено.", system = true)
+                return@task
+            }
+            val file = File(app.mediaDir(), "photo_${System.currentTimeMillis()}.jpg")
+            withContext(Dispatchers.IO) { file.writeBytes(bytes) }
+            app.memory.saveMessage("assistant", reply, file.absolutePath)
+            add(reply, media = file.absolutePath)
+            signal(CoreEvent.LEARNED)
+            app.speak(reply)
+        }
+    }
+
+    private suspend fun edit(job: Studio.Job.Photo): Pair<ByteArray, String> {
+        val source = recentPhoto() ?: error("Сначала пришлите фото.")
+        val bytes = withContext(Dispatchers.Default) { Pictures.edit(source.absolutePath, job.ops, job.caption) }
+        val done = job.ops.map { it.title } + listOfNotNull(job.caption?.let { "подпись" })
+        return bytes to "Готово: ${done.joinToString(", ")}. Исходное фото осталось выше без изменений."
+    }
+
+    private suspend fun chart(job: Studio.Job.Chart): Pair<ByteArray, String> {
+        var diagram = Diagrams.inline(job.topic, job.kind)
+        val own = diagram != null
+        if (diagram == null) {
+            check(app.llm.modelFile.exists()) {
+                "Без модели я строю по вашим данным: «сделай схему: А -> Б -> В» или «сделай диаграмму: еда 40, жильё 60»."
+            }
+            prepare()
+            val earlier = if (Studio.refersBack(job.topic))
+                app.memory.recent(8).lastOrNull { it.role == "assistant" }?.content.orEmpty() else ""
+            val request = "Тема: ${job.topic}" + if (earlier.isEmpty()) "" else "\nМатериал:\n${earlier.take(3000)}"
+            val raw = app.llm.complete(
+                Diagrams.prompt(job.kind), request, maxTokens = 450, temperature = 0.3f, onPartial = { !stopped }
+            )
+            if (stopped) return ByteArray(0) to ""
+            diagram = Diagrams.parse(raw, job.kind, Diagrams.heading(job.topic, job.kind))
+        }
+        if (diagram == null) {
+            error("Не получилось составить схему. Перечислите пункты сами, например: «сделай схему: А -> Б -> В».")
+        }
+        val bytes = withContext(Dispatchers.Default) { Pictures.diagram(diagram) }
+        val estimate = !own && diagram.values.isNotEmpty()
+        val note = if (estimate) " Числа взяты из знаний модели, это оценка: проверьте их." else ""
+        return bytes to "Готово: «${diagram.title}».$note"
+    }
+
+    private suspend fun picture(job: Studio.Job.Picture): Pair<ByteArray, String> {
+        val s = app.settings.value
+        val wanted = job.description.ifBlank { "красивый пейзаж с горами и озером на закате" }
+        var failure = ""
+        if (s.onlinePictures) {
+            var prompt = wanted
+            if (app.llm.modelFile.exists()) try {
+                _state.update { it.copy(status = "Придумываю композицию") }
+                prepare()
+                prompt = app.llm.complete(
+                    "You turn a picture request into one short English prompt for an image generator. Reply with the prompt only.",
+                    wanted, maxTokens = 100, temperature = 0.2f, onPartial = { !stopped }
+                ).replace('\n', ' ').trim().ifEmpty { wanted }
+            } catch (e: CancellationException) {
+                throw e
+            } catch (e: Exception) {
+                prompt = wanted // генератор поймёт и без перевода
+            }
+            if (stopped) return ByteArray(0) to ""
+            try {
+                _state.update { it.copy(status = "Рисую, это до минуты") }
+                val bytes = withContext(Dispatchers.IO) {
+                    val seed = (System.currentTimeMillis() % 1_000_000).toInt()
+                    Pictures.reencode(Web.image(Web.pictureUrl(prompt, seed)) { stopped })
+                }
+                return bytes to "«$wanted». Картинку создал онлайн-генератор Pollinations."
+            } catch (e: CancellationException) {
+                throw e
+            } catch (e: Exception) {
+                failure = e.message ?: "нет связи"
+            }
+        }
+        val bytes = withContext(Dispatchers.Default) { Pictures.art(wanted) }
+        val why = if (failure.isEmpty()) "" else "Онлайн-генератор не ответил ($failure). "
+        val what = if (Art.knows(wanted)) "${s.word("Нарисовал", "Нарисовала")} без интернета, простым плоским рисунком."
+        else "Без интернета «$wanted» нарисовать не получится, поэтому это абстракция."
+        return bytes to why + what
     }
 
     /** Скачивает файл по ссылке, изучает и удаляет копию. */
@@ -1500,6 +1709,7 @@ class ChatController(private val app: AgentApp) {
         val said = question.trim()
         add(said, fromUser = true, media = file.absolutePath)
         app.memory.saveMessage("user", said.ifEmpty { "Я прислал фото." }, file.absolutePath)
+        (Studio.detect(said, true) as? Studio.Job.Photo)?.let { return studio(it, null) }
         task("Смотрю фото", CoreMode.LEARNING) {
             _state.update { it.copy(canStop = true) }
             prepare()
@@ -1676,6 +1886,39 @@ import kotlinx.coroutines.delay
 
 private const val LIMIT = 10_000
 
+private fun isPicture(context: android.content.Context, uri: Uri) = runCatching {
+    val bounds = android.graphics.BitmapFactory.Options().apply { inJustDecodeBounds = true }
+    context.contentResolver.openInputStream(uri)?.use { android.graphics.BitmapFactory.decodeStream(it, null, bounds) }
+    bounds.outWidth > 0
+}.getOrDefault(false)
+
+@OptIn(ExperimentalMaterial3Api::class)
+@Composable
+private fun StudioSheet(onPick: (String) -> Unit, onClose: () -> Unit) {
+    val groups = listOf(
+        "Картинки" to listOf("Нарисуй закат над морем", "Нарисуй космос с планетой и ракетой"),
+        "Схемы и диаграммы" to listOf(
+            "Сделай схему круговорота воды в природе",
+            "Сделай майнд-карту про здоровый сон",
+            "Сделай круговую диаграмму: еда 40, жильё 35, транспорт 10, отдых 15",
+            "Сделай схему: Идея -> План -> Работа -> Результат"
+        ),
+        "Правка последнего фото" to listOf(
+            "Сделай фото чёрно-белым", "Добавь рамку и виньетку", "Преврати в карандашный рисунок", "Подпиши «Привет из JAI»"
+        )
+    )
+    ModalBottomSheet(onDismissRequest = onClose) {
+        Column(Modifier.verticalScroll(rememberScrollState()).padding(start = 20.dp, end = 20.dp, bottom = 32.dp)) {
+            Text("Студия JAI", style = MaterialTheme.typography.titleLarge)
+            Text("Выберите пример, измените под себя и отправьте.", fontSize = 13.sp)
+            groups.forEach { (title, examples) ->
+                Text(title, Modifier.padding(top = 14.dp, bottom = 4.dp), color = Violet, fontSize = 14.sp)
+                examples.forEach { example -> SuggestionChip(onClick = { onPick(example) }, label = { Text(example) }) }
+            }
+        }
+    }
+}
+
 @Composable
 private fun TypingDots() {
     val t = rememberInfiniteTransition(label = "dots")
@@ -1734,7 +1977,10 @@ private fun Bubble(text: String, fromUser: Boolean, system: Boolean, animate: Bo
 
 @Composable
 private fun Suggestions(onPick: (String) -> Unit) {
-    val ideas = listOf("Изучи тему: чёрные дыры", "Что ты думаешь о путешествиях во времени?", "Сколько будет 15% от 2400?")
+    val ideas = listOf(
+        "Нарисуй закат над морем", "Сделай схему круговорота воды в природе",
+        "Изучи тему: чёрные дыры", "Что ты думаешь о путешествиях во времени?"
+    )
     Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()), Arrangement.Center, Alignment.CenterHorizontally) {
         Text("Чем помочь?", style = MaterialTheme.typography.headlineSmall, color = MaterialTheme.colorScheme.onBackground)
         Spacer(Modifier.height(8.dp))
@@ -1790,7 +2036,7 @@ private fun InputBar(
     busy: Boolean, canStop: Boolean,
     webAllowed: Boolean, web: Boolean, onWeb: () -> Unit,
     hole: Boolean,
-    onAttach: () -> Unit, onMic: () -> Unit, onSend: () -> Unit,
+    onAttach: () -> Unit, onMic: () -> Unit, onStudio: () -> Unit, onSend: () -> Unit,
     modifier: Modifier
 ) {
     val flow = rememberInfiniteTransition(label = "edge")
@@ -1814,6 +2060,7 @@ private fun InputBar(
     }
     val attach: @Composable () -> Unit = { GlowButton("📎", enabled = !busy, side = 40, onClick = onAttach) }
     val mic: @Composable () -> Unit = { GlowButton("🎙", enabled = !busy, side = 40, onClick = onMic) }
+    val studio: @Composable () -> Unit = { GlowButton("🎨", enabled = !busy, side = 40, onClick = onStudio) }
     val send: @Composable () -> Unit = {
         GlowButton(
             if (canStop) "■" else "➤", filled = true,
@@ -1847,6 +2094,8 @@ private fun InputBar(
                 attach()
                 Spacer(Modifier.width(6.dp))
                 mic()
+                Spacer(Modifier.width(6.dp))
+                studio()
                 if (webAllowed) {
                     Spacer(Modifier.width(6.dp))
                     GlowButton("🌐", filled = web, side = 40, onClick = onWeb)
@@ -1859,6 +2108,8 @@ private fun InputBar(
                     attach()
                     Spacer(Modifier.width(10.dp))
                     mic()
+                    Spacer(Modifier.width(10.dp))
+                    studio()
                     Spacer(Modifier.width(10.dp))
                     if (webAllowed) FilterChip(web, onWeb, { Text("🌐 Поиск") })
                     Spacer(Modifier.weight(1f))
@@ -1925,6 +2176,7 @@ fun ChatScreen(app: AgentApp) {
     var webOn by rememberSaveable { mutableStateOf(false) }
     var showMemory by rememberSaveable { mutableStateOf(false) }
     var showSettings by rememberSaveable { mutableStateOf(false) }
+    var showStudio by rememberSaveable { mutableStateOf(false) }
     var editing by remember { mutableStateOf<Uri?>(null) }
     var viewing by remember { mutableStateOf<String?>(null) }
     val seen = remember { mutableSetOf<Long>().apply { addAll(chat.state.value.messages.map { it.id }) } }
@@ -1941,9 +2193,13 @@ fun ChatScreen(app: AgentApp) {
     val attach = rememberLauncherForActivityResult(ActivityResultContracts.OpenDocument()) { uri ->
         if (uri != null) {
             val mime = context.contentResolver.getType(uri).orEmpty()
-            when {
-                mime.startsWith("image/") && !mime.contains("svg") -> editing = uri
-                mime.startsWith("video/") -> {
+            val name = runCatching { app.learner.name(uri) }.getOrDefault("")
+            var kind = Studio.kind(mime, name)
+            // Ни типа, ни расширения: проверяем, открывается ли файл как картинка
+            if (kind == "file" && '.' !in name && isPicture(context, uri)) kind = "image"
+            when (kind) {
+                "image" -> editing = uri
+                "video" -> {
                     chat.sendVideo(uri, input)
                     input = ""
                 }
@@ -2098,6 +2354,7 @@ fun ChatScreen(app: AgentApp) {
                     PackageManager.PERMISSION_GRANTED
                 if (granted) chat.dictate() else microphone.launch(Manifest.permission.RECORD_AUDIO)
             },
+            onStudio = { buzz(); showStudio = true },
             onSend = {
                 buzz()
                 if (state.canStop) chat.stop()
@@ -2112,7 +2369,7 @@ fun ChatScreen(app: AgentApp) {
     }
 
     Box(Modifier.fillMaxSize().background(MaterialTheme.colorScheme.background)) {
-        Cosmos(Modifier.fillMaxSize(), dark, hole, state.busy, settings.particles)
+        Cosmos(Modifier.fillMaxSize(), dark, hole, state.busy, settings.particles, settings.skin)
         // safeDrawing учитывает строку состояния, навигацию, вырез камеры и клавиатуру
         if (wide) Row(Modifier.fillMaxSize().safeDrawingPadding()) {
             Column(Modifier.weight(0.42f).fillMaxHeight()) {
@@ -2160,6 +2417,7 @@ fun ChatScreen(app: AgentApp) {
         }, onClose = { editing = null })
     }
     viewing?.let { path -> MediaViewer(path) { viewing = null } }
+    if (showStudio) StudioSheet(onPick = { input = it; showStudio = false }) { showStudio = false }
     if (showMemory) MemorySheet(memory, { chat.signal(CoreEvent.FORGET) }) { showMemory = false }
     if (showSettings) SettingsSheet(app, onModel = { launchSafely(context) { model.launch(arrayOf("*/*")) } }) {
         showSettings = false
@@ -2514,7 +2772,9 @@ data class Settings(
     val thinking: Int = 1,        // 0 быстро, 1 вдумчиво, 2 глубоко
     val autoSearch: Boolean = true,
     val selfCheck: Boolean = true,
-    val rememberWeb: Boolean = true
+    val rememberWeb: Boolean = true,
+    val skin: Int = 0,            // 0 космос, 1 галактика, 2 Млечный путь, 3 молекулы
+    val onlinePictures: Boolean = true
 ) {
     /** Слово о себе в роде, который соответствует голосу. */
     fun word(male: String, female: String) = if (blackHole) female else male
@@ -2555,7 +2815,9 @@ class SettingsStore(context: Context) {
             p.getInt("thinking", d.thinking),
             p.getBoolean("autoSearch", d.autoSearch),
             p.getBoolean("selfCheck", d.selfCheck),
-            p.getBoolean("rememberWeb", d.rememberWeb)
+            p.getBoolean("rememberWeb", d.rememberWeb),
+            p.getInt("skin", d.skin),
+            p.getBoolean("onlinePictures", d.onlinePictures)
         )
     }
 
@@ -2574,6 +2836,7 @@ class SettingsStore(context: Context) {
             .putInt("recognizer", s.recognizer)
             .putInt("thinking", s.thinking).putBoolean("autoSearch", s.autoSearch)
             .putBoolean("selfCheck", s.selfCheck).putBoolean("rememberWeb", s.rememberWeb)
+            .putInt("skin", s.skin).putBoolean("onlinePictures", s.onlinePictures)
             .apply()
     }
 
@@ -2639,7 +2902,7 @@ private class AtomEngine(count: Int, var hole: Boolean) {
     private fun noise(k: Float) = (Random.nextFloat() - 0.5f) * 2f * k
 
     private fun color(mode: CoreMode) = when (mode) {
-        CoreMode.IDLE -> Color(0xFF7C5CFF)
+        CoreMode.IDLE -> Violet
         CoreMode.TYPING -> Color(0xFF4D8DFF)
         CoreMode.THINKING -> Color(0xFFD25CFF)
         CoreMode.ANSWERING -> Color(0xFF22C3E6)
@@ -3118,6 +3381,14 @@ fun SettingsSheet(app: AgentApp, onModel: () -> Unit, onClose: () -> Unit) {
                 app.chat.unloadModel()
             }
 
+            Section("Картинки")
+            Toggle("Рисовать через интернет", s.onlinePictures) { v -> set { it.copy(onlinePictures = v) } }
+            Text(
+                "Включено: описание картинки уходит в сторонний сервис Pollinations, на картинке может быть его значок. " +
+                    "Выключено: простой рисунок прямо на телефоне. Схемы и правка фото всегда работают на телефоне.",
+                fontSize = 12.sp
+            )
+
             Section("Голоса")
             Text("Ядро отвечает мужским голосом, чёрная дыра женским.", fontSize = 12.sp)
             Toggle("Читать ответы вслух", s.speak) { v ->
@@ -3163,7 +3434,9 @@ fun SettingsSheet(app: AgentApp, onModel: () -> Unit, onClose: () -> Unit) {
             Text("Системное распознавание может отправлять звук в сервис телефона.", fontSize = 12.sp)
 
             Section("Внешний вид")
+            Choice("Оформление", Scenes.names, s.skin) { v -> set { it.copy(skin = v) } }
             Choice("Тема", listOf("Система", "Тёмная", "Светлая"), s.theme) { v -> set { it.copy(theme = v) } }
+            if (s.skin == 1 || s.skin == 2) Text("Галактика и Млечный путь всегда тёмные.", fontSize = 12.sp)
             Choice("Частицы ядра", listOf("Мало", "Средне", "Много"), s.particles) { v -> set { it.copy(particles = v) } }
             Toggle("Вибрация при касаниях", s.vibration) { v -> set { it.copy(vibration = v) } }
 
@@ -3416,7 +3689,7 @@ object Web {
         ip.isAnyLocalAddress || (ip.address.size == 16 && (ip.address[0].toInt() and 0xfe) == 0xfc)
 
     /** Открывает адрес, проходя переадресации. Любые сайты, кроме устройств в домашней сети. */
-    private fun open(address: String): HttpURLConnection {
+    private fun open(address: String, wait: Int = 12_000): HttpURLConnection {
         var url = URL(address.replaceFirst("http://", "https://"))
         repeat(6) {
             require(url.protocol == "https") { "Только https" }
@@ -3424,7 +3697,7 @@ object Web {
             require(InetAddress.getAllByName(url.host).none { local(it) }) { "Локальный адрес" }
             val c = url.openConnection() as HttpURLConnection
             c.connectTimeout = 10_000
-            c.readTimeout = 12_000
+            c.readTimeout = wait
             c.instanceFollowRedirects = false
             c.setRequestProperty("User-Agent", "Mozilla/5.0 (Linux; Android 14; Mobile) JAI/2.1")
             c.setRequestProperty("Accept-Language", "ru,en;q=0.8")
@@ -3488,6 +3761,32 @@ object Web {
                     }
                 }
             }
+        } finally {
+            c.disconnect()
+        }
+    }
+
+    fun pictureUrl(prompt: String, seed: Int) = "https://image.pollinations.ai/prompt/" +
+        URLEncoder.encode(prompt.take(500), "UTF-8").replace("+", "%20") +
+        "?width=1024&height=1024&seed=$seed&safe=true&private=true"
+
+    /** Картинка от онлайн-генератора. Рисуется долго, поэтому ждём дольше обычного. */
+    fun image(address: String, stopped: () -> Boolean): ByteArray {
+        val c = open(address, 75_000)
+        try {
+            check(c.contentType?.startsWith("image/") == true) { "Сервис прислал не картинку" }
+            val out = ByteArrayOutputStream()
+            c.inputStream.use { input ->
+                val buffer = ByteArray(65536)
+                while (true) {
+                    check(!stopped()) { "Остановлено." }
+                    val count = input.read(buffer)
+                    if (count < 0) break
+                    out.write(buffer, 0, count)
+                    check(out.size() <= 12_000_000) { "Картинка слишком большая" }
+                }
+            }
+            return out.toByteArray()
         } finally {
             c.disconnect()
         }
@@ -3923,6 +4222,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.*
 import androidx.compose.ui.graphics.drawscope.Stroke
+import androidx.compose.ui.graphics.drawscope.drawIntoCanvas
 import androidx.compose.ui.unit.dp
 import kotlin.math.cos
 import kotlin.math.hypot
@@ -3931,9 +4231,10 @@ import kotlin.random.Random
 
 private class Star(val x: Float, val y: Float, val depth: Float, val phase: Float)
 
-/** Живой фон: туманности, звёзды, кометы и волны. У чёрной дыры звёзды затягивает в воронку. */
+/** Живой фон выбранной темы. Классический космос: туманности, звёзды, кометы и волны. У чёрной дыры звёзды затягивает в воронку. */
 @Composable
-fun Cosmos(modifier: Modifier, dark: Boolean, hole: Boolean, busy: Boolean, particles: Int) {
+fun Cosmos(modifier: Modifier, dark: Boolean, hole: Boolean, busy: Boolean, particles: Int, skin: Int) {
+    val painter = remember { NativePainter() }
     val stars = remember(particles) {
         val random = Random(7)
         List(listOf(70, 130, 220)[particles.coerceIn(0, 2)]) {
@@ -3958,6 +4259,10 @@ fun Cosmos(modifier: Modifier, dark: Boolean, hole: Boolean, busy: Boolean, part
         val w = size.width
         val h = size.height
         if (w < 1f || h < 1f) return@Canvas
+        if (skin != 0) {
+            drawIntoCanvas { Scenes.draw(painter.on(it.nativeCanvas, w, h), skin, time, pull, dark, particles) }
+            return@Canvas
+        }
         val glow = if (dark) 1f else 0.6f
         val ink = if (dark) Color.White else Color(0xFF5B4BC4)
 
@@ -4033,6 +4338,1499 @@ fun Cosmos(modifier: Modifier, dark: Boolean, hole: Boolean, busy: Boolean, part
 }
 EOF
 
+cat << 'EOF' > "$PKG/Painter.kt"
+package com.example.agent
+
+/** Простое рисование для тем, схем и картинок. Цвета в формате ARGB. */
+interface Painter {
+    val width: Float
+    val height: Float
+    fun rect(x: Float, y: Float, w: Float, h: Float, color: Int, radius: Float = 0f, stroke: Float = 0f)
+    fun oval(cx: Float, cy: Float, rx: Float, ry: Float, color: Int, stroke: Float = 0f)
+    /** Мягкое свечение: цвет в центре, к краю прозрачный. */
+    fun glow(cx: Float, cy: Float, radius: Float, color: Int)
+    fun line(x1: Float, y1: Float, x2: Float, y2: Float, thickness: Float, color: Int)
+    /** Замкнутый многоугольник: x0, y0, x1, y1, … */
+    fun polygon(points: FloatArray, color: Int)
+    /** Полоса во всю ширину с вертикальным переходом цвета. */
+    fun gradient(y0: Float, y1: Float, top: Int, bottom: Int)
+    /** y — середина строки. */
+    fun text(text: String, x: Float, y: Float, size: Float, color: Int, bold: Boolean = false, center: Boolean = true)
+    fun measure(text: String, size: Float, bold: Boolean = false): Float
+}
+
+fun argb(value: Long) = value.toInt()
+
+fun Int.alpha(a: Float) = (this and 0x00FFFFFF) or ((a.coerceIn(0f, 1f) * 255).toInt() shl 24)
+EOF
+
+cat << 'EOF' > "$PKG/Scenes.kt"
+package com.example.agent
+
+import kotlin.math.PI
+import kotlin.math.cos
+import kotlin.math.hypot
+import kotlin.math.pow
+import kotlin.math.sin
+import kotlin.random.Random
+
+/** Темы оформления: галактика, Млечный путь и молекулы. */
+object Scenes {
+    val names = listOf("Космос", "Галактика", "Млечный путь", "Молекулы")
+    private const val TAU = (2 * PI).toFloat()
+
+    private class Dot(val a: Float, val r: Float, val s: Float, val p: Float)
+
+    private fun dots(count: Int, seed: Int) = Random(seed).let { random ->
+        Array(count) { Dot(random.nextFloat(), random.nextFloat(), random.nextFloat(), random.nextFloat() * TAU) }
+    }
+
+    private val sky = dots(260, 11)
+    private val spiral = dots(1300, 23)
+    private val band = dots(1300, 37)
+    private val cells = dots(18, 5)
+
+    private fun frac(v: Float) = v - kotlin.math.floor(v)
+
+    /** pull 0..1 — насколько всё затягивает в чёрную дыру; detail 0..2 — сколько частиц. */
+    fun draw(p: Painter, skin: Int, time: Float, pull: Float, dark: Boolean, detail: Int) {
+        val share = listOf(0.45f, 0.7f, 1f)[detail.coerceIn(0, 2)]
+        when (skin) {
+            1 -> galaxy(p, time, pull, share)
+            2 -> milkyWay(p, time, pull, share)
+            3 -> molecules(p, time, pull, dark, share)
+        }
+    }
+
+    private fun eyeX(p: Painter) = if (p.width > p.height) p.width * 0.21f else p.width * 0.5f
+    private fun eyeY(p: Painter) = if (p.width > p.height) p.height * 0.55f else p.height * 0.27f
+
+    private fun stars(p: Painter, time: Float, share: Float) {
+        val unit = hypot(p.width, p.height) / 2600f
+        for (i in 0 until (sky.size * share).toInt()) {
+            val d = sky[i]
+            val twinkle = 0.55f + 0.45f * sin(time * (0.8f + d.s * 2f) + d.p)
+            p.oval(d.a * p.width, d.r * p.height, (0.7f + d.s * 1.7f) * unit, (0.7f + d.s * 1.7f) * unit,
+                argb(0xFFFFFFFF).alpha(twinkle * (0.25f + d.s * 0.55f)))
+        }
+    }
+
+    private fun galaxy(p: Painter, time: Float, pull: Float, share: Float) {
+        p.gradient(0f, p.height, argb(0xFF140A2E), argb(0xFF04030C))
+        stars(p, time, share)
+        val cx = eyeX(p)
+        val cy = eyeY(p)
+        val reach = minOf(p.width, p.height) * 0.78f
+        val unit = reach / 800f
+        p.glow(cx, cy, reach * 1.25f, argb(0xFF7A3CFF).alpha(0.30f))
+        p.glow(cx - reach * 0.35f, cy + reach * 0.1f, reach * 0.7f, argb(0xFFFF4FA8).alpha(0.16f))
+        p.glow(cx + reach * 0.4f, cy - reach * 0.15f, reach * 0.7f, argb(0xFF2FA8FF).alpha(0.18f))
+        val tilt = -0.42f
+        val cosT = cos(tilt)
+        val sinT = sin(tilt)
+        for (arm in 0..2) for (k in 1..9) {
+            val dist = k / 9.5f
+            val angle = arm * TAU / 3f + dist * 4.6f + time * 0.07f
+            val x = cos(angle) * dist * reach
+            val y = sin(angle) * dist * reach * 0.52f
+            val color = if (arm == 1) argb(0xFFFF6FC0) else if (arm == 2) argb(0xFF5AA8FF) else argb(0xFFA876FF)
+            p.glow(cx + x * cosT - y * sinT, cy + x * sinT + y * cosT, reach * (0.2f - dist * 0.05f), color.alpha(0.2f * (1f - pull * 0.6f)))
+        }
+        for (i in 0 until (spiral.size * share).toInt()) {
+            val d = spiral[i]
+            var dist = d.r.pow(0.75f)
+            if (pull > 0f) dist = frac(dist - time * 0.05f * pull)
+            val angle = (i % 3) * TAU / 3f + dist * 4.6f + (d.a - 0.5f) * 1.1f * (1.15f - dist) + time * 0.07f
+            val x = cos(angle) * dist * reach
+            val y = sin(angle) * dist * reach * 0.52f
+            val color = when {
+                dist < 0.22f -> argb(0xFFFFEBC2)
+                i % 7 == 0 -> argb(0xFFFF8CD0)
+                dist < 0.6f -> argb(0xFFC9A6FF)
+                else -> argb(0xFF7FC4FF)
+            }
+            val size = (1.4f + d.s * d.s * 4.2f) * unit
+            val twinkle = 0.7f + 0.3f * sin(time * (1f + d.s * 3f) + d.p)
+            p.oval(cx + x * cosT - y * sinT, cy + x * sinT + y * cosT, size, size, color.alpha(twinkle * (1.05f - dist * 0.45f)))
+        }
+        p.glow(cx, cy, reach * 0.34f, argb(0xFFFFE3B0).alpha(0.85f))
+        p.glow(cx, cy, reach * 0.12f, argb(0xFFFFFFFF))
+    }
+
+    private fun milkyWay(p: Painter, time: Float, pull: Float, share: Float) {
+        p.gradient(0f, p.height, argb(0xFF061026), argb(0xFF03050D))
+        stars(p, time, share)
+        val x0 = -p.width * 0.15f
+        val y0 = p.height * 0.86f
+        val x1 = p.width * 1.15f
+        val y1 = p.height * 0.06f
+        val length = hypot(x1 - x0, y1 - y0)
+        val nx = -(y1 - y0) / length
+        val ny = (x1 - x0) / length
+        val thick = minOf(p.width, p.height) * 0.3f
+        val unit = minOf(p.width, p.height) / 1080f
+        fun x(u: Float, v: Float) = x0 + (x1 - x0) * u + nx * v * thick
+        fun y(u: Float, v: Float) = y0 + (y1 - y0) * u + ny * v * thick
+
+        val clouds = intArrayOf(argb(0xFF3B5BFF), argb(0xFFFFB070), argb(0xFF9A6BFF), argb(0xFFFFD9A8), argb(0xFF2FC4D8))
+        for (k in 0 until 26) {
+            val u = k / 25f
+            val v = sin(k * 2.3f) * 0.22f
+            val breathe = 1f + 0.08f * sin(time * 0.4f + k)
+            p.glow(x(u, v), y(u, v), thick * (0.9f + 0.25f * cos(k * 1.7f)) * breathe, clouds[k % clouds.size].alpha(0.13f))
+        }
+        for (k in 0 until 34) {
+            val u = k / 33f
+            p.glow(x(u, 0f), y(u, 0f), thick * 0.3f, argb(0xFFFFE8C8).alpha(0.09f))
+        }
+        for (k in 0 until 40) {
+            val u = k / 39f
+            val v = 0.06f + 0.11f * sin(k * 0.55f) + 0.05f * sin(k * 2.1f)
+            p.glow(x(u, v), y(u, v), thick * (0.17f + 0.07f * sin(k * 1.3f)), argb(0xFF02030A).alpha(0.34f))
+        }
+        val cx = eyeX(p)
+        val cy = eyeY(p)
+        for (i in 0 until (band.size * share).toInt()) {
+            val d = band[i]
+            val u = frac(d.a + time * 0.004f * (0.4f + d.s))
+            val v = (d.r + d.s - 1f) * (0.75f + 0.35f * sin(u * 9f))
+            var px = x(u, v)
+            var py = y(u, v)
+            if (pull > 0f) {
+                val fall = frac(d.r - time * 0.04f)
+                val angle = d.p + (1f - fall) * 5f
+                px += (cx + cos(angle) * fall * length * 0.55f - px) * pull
+                py += (cy + sin(angle) * fall * length * 0.55f - py) * pull
+            }
+            val color = when (i % 6) {
+                0 -> argb(0xFFFFE2B8)
+                1 -> argb(0xFFA9C8FF)
+                else -> argb(0xFFFFFFFF)
+            }
+            val size = (0.8f + d.s * d.s * d.s * 3.6f) * unit
+            val twinkle = 0.65f + 0.35f * sin(time * (0.7f + d.r * 2.5f) + d.p)
+            p.oval(px, py, size, size, color.alpha(twinkle * 0.92f))
+            if (i % 97 == 0) {
+                val flare = size * 6f * twinkle
+                p.line(px - flare, py, px + flare, py, unit, color.alpha(0.6f))
+                p.line(px, py - flare, px, py + flare, unit, color.alpha(0.6f))
+                p.glow(px, py, flare * 1.3f, color.alpha(0.35f))
+            }
+        }
+        val age = time % 6.5f
+        if (age < 1f) {
+            val turn = (time / 6.5f).toInt()
+            val sx = p.width * (0.15f + 0.6f * frac(turn * 0.618f))
+            val sy = p.height * (0.05f + 0.3f * frac(turn * 0.377f))
+            val hx = sx + age * p.width * 0.45f
+            val hy = sy + age * p.width * 0.26f
+            val light = sin(age * PI.toFloat())
+            for (k in 0 until 8) {
+                val from = k / 8f * p.width * 0.14f
+                val to = (k + 1) / 8f * p.width * 0.14f
+                p.line(hx - from * 0.866f, hy - from * 0.5f, hx - to * 0.866f, hy - to * 0.5f, 3.2f * unit,
+                    argb(0xFFFFFFFF).alpha(light * (1f - k / 8f)))
+            }
+        }
+    }
+
+    private fun molecules(p: Painter, time: Float, pull: Float, dark: Boolean, share: Float) {
+        p.gradient(0f, p.height,
+            if (dark) argb(0xFF05191F) else argb(0xFFE6F8F4), if (dark) argb(0xFF070B16) else argb(0xFFF4F5FD))
+        val unit = minOf(p.width, p.height) / 1080f
+        p.glow(p.width * 0.15f, p.height * 0.2f, p.width * 0.8f, argb(0xFF17D9B0).alpha(if (dark) 0.18f else 0.22f))
+        p.glow(p.width * 0.95f, p.height * 0.75f, p.width * 0.8f, argb(0xFF5B7CFF).alpha(if (dark) 0.18f else 0.18f))
+        val bond = if (dark) argb(0xFF9BE8DA) else argb(0xFF3F7F8C)
+        val oxygen = argb(0xFFFF6B8B)
+        val carbon = argb(0xFF2FD6B5)
+        val nitrogen = argb(0xFF6F8BFF)
+        val hydrogen = if (dark) argb(0xFFE8F6FF) else argb(0xFF9FB4C8)
+        val cx = eyeX(p)
+        val cy = eyeY(p)
+        for (i in 0 until (cells.size * share).toInt().coerceAtLeast(6)) {
+            val d = cells[i]
+            val size = (46f + d.s * 44f) * unit
+            var mx = frac(d.a + time * 0.006f * (d.s - 0.5f) + 0.02f * sin(time * 0.3f + d.p)) * p.width
+            var my = frac((i + d.r) / cells.size + time * 0.004f * (0.4f + d.s)) * p.height
+            if (pull > 0f) {
+                val fall = frac(d.r - time * 0.03f)
+                val around = d.p + (1f - fall) * 4f
+                mx += (cx + cos(around) * fall * p.height * 0.5f - mx) * pull
+                my += (cy + sin(around) * fall * p.height * 0.5f - my) * pull
+            }
+            val turn = d.p + time * (0.15f + d.r * 0.35f) * (if (i % 2 == 0) 1f else -1f)
+            val kind = i % 4
+            val count = when (kind) { 0 -> 3; 1 -> 6; 2 -> 5; else -> 5 }
+            val xs = FloatArray(count)
+            val ys = FloatArray(count)
+            val colors = IntArray(count)
+            val radii = FloatArray(count)
+            val links = mutableListOf<Pair<Int, Int>>()
+            for (k in 0 until count) {
+                var ax = 0f
+                var ay = 0f
+                var color = carbon
+                var radius = size * 0.3f
+                when (kind) {
+                    0 -> if (k == 0) { color = oxygen; radius = size * 0.42f } else {
+                        val a = turn + (if (k == 1) -0.91f else 0.91f)
+                        ax = cos(a) * size; ay = sin(a) * size
+                        color = hydrogen; radius = size * 0.24f; links.add(0 to k)
+                    }
+                    1 -> {
+                        val a = turn + k * TAU / 6f
+                        ax = cos(a) * size; ay = sin(a) * size
+                        if (k == 3) color = nitrogen
+                        links.add(k to (k + 1) % 6)
+                    }
+                    2 -> {
+                        val along = (k - 2) * size * 0.8f
+                        val side = if (k % 2 == 0) size * 0.3f else -size * 0.3f
+                        ax = cos(turn) * along - sin(turn) * side
+                        ay = sin(turn) * along + cos(turn) * side
+                        color = if (k == 0 || k == 4) oxygen else carbon
+                        if (k > 0) links.add(k - 1 to k)
+                    }
+                    else -> if (k == 0) radius = size * 0.4f else {
+                        val a = turn + k * TAU / 4f
+                        ax = cos(a) * size; ay = sin(a) * size * 0.85f
+                        color = hydrogen; radius = size * 0.22f; links.add(0 to k)
+                    }
+                }
+                xs[k] = mx + ax
+                ys[k] = my + ay
+                colors[k] = color
+                radii[k] = radius
+            }
+            val fade = 0.38f + d.s * 0.45f
+            links.forEach { (a, b) -> p.line(xs[a], ys[a], xs[b], ys[b], size * 0.09f, bond.alpha(fade * 0.7f)) }
+            for (k in 0 until count) {
+                p.glow(xs[k], ys[k], radii[k] * 2.1f, colors[k].alpha(fade * 0.35f))
+                p.oval(xs[k], ys[k], radii[k], radii[k], colors[k].alpha(fade))
+                p.oval(xs[k] - radii[k] * 0.3f, ys[k] - radii[k] * 0.32f, radii[k] * 0.3f, radii[k] * 0.3f,
+                    argb(0xFFFFFFFF).alpha(fade * 0.8f))
+            }
+        }
+    }
+}
+EOF
+
+cat << 'EOF' > "$PKG/Diagrams.kt"
+package com.example.agent
+
+import kotlin.math.PI
+import kotlin.math.cos
+import kotlin.math.hypot
+import kotlin.math.sin
+
+/** Схемы и диаграммы: разбор описания и раскладка на листе шириной 1080. */
+object Diagrams {
+    enum class Kind { FLOW, CYCLE, STEPS, MIND, BARS, PIE }
+    data class Edge(val from: String, val to: String, val label: String = "")
+    data class Diagram(
+        val kind: Kind, val title: String, val items: List<String> = emptyList(),
+        val edges: List<Edge> = emptyList(), val values: List<Pair<String, Float>> = emptyList()
+    )
+
+    /** Указания для модели: строгий построчный формат, с ним справляется даже небольшая модель. */
+    fun prompt(kind: Kind): String = "Ты составляешь данные для схемы. Пиши по-русски, короткими подписями по 1-4 слова. " +
+        "Первая строка: ЗАГОЛОВОК: название. Дальше " + when (kind) {
+            Kind.FLOW -> "только связи, по одной в строке, в виде: Начало -> Следующий шаг. Всего 4-10 связей."
+            Kind.CYCLE -> "4-7 этапов круговорота по порядку, по одному в строке, в виде: 1. Этап."
+            Kind.STEPS -> "3-8 шагов по порядку, по одному в строке, в виде: 1. Шаг."
+            Kind.MIND -> "только связи, по одной в строке: Главная тема -> Раздел, затем Раздел -> Подпункт. 3-6 разделов."
+            Kind.BARS, Kind.PIE -> "3-8 строк вида: Название: число."
+        } + " Никаких пояснений и другого текста."
+
+    private val arrow = Regex("\\s*(?:->|→|—>|=>)\\s*")
+    private val bullet = Regex("^\\s*(?:\\d{1,2}[.)]|[-•*–])\\s*")
+    private val value = Regex("^(.+?)\\s*[:=—–]\\s*(\\d+(?:[.,]\\d+)?)\\s*(%|[а-яёa-z.]{0,8})?[.;,]?$", RegexOption.IGNORE_CASE)
+
+    private fun tidy(s: String) = s.replace("**", "").replace("`", "").replace("#", "").trim().trimEnd(';', ',').trim().take(60)
+
+    fun parse(text: String, kind: Kind, fallbackTitle: String): Diagram? {
+        var title = fallbackTitle
+        val items = mutableListOf<String>()
+        val edges = mutableListOf<Edge>()
+        val values = mutableListOf<Pair<String, Float>>()
+        for (raw in text.lines()) {
+            var line = tidy(raw.replace(bullet, ""))
+            if (line.isEmpty()) continue
+            if (line.startsWith("заголовок:", true) || line.startsWith("название:", true)) {
+                title = line.substringAfter(':').trim().ifEmpty { title }
+                continue
+            }
+            if (line.startsWith("тип:", true)) continue
+            line = raw.replace("**", "").replace("`", "").replace(bullet, "").trim()
+            if (arrow.containsMatchIn(line)) {
+                val parts = line.split(arrow).toMutableList()
+                var label = ""
+                val last = parts.last()
+                if (parts.size == 2 && ':' in last) {
+                    label = tidy(last.substringAfter(':'))
+                    parts[parts.lastIndex] = last.substringBefore(':')
+                }
+                val clean = parts.map { tidy(it) }.filter { it.isNotEmpty() }
+                for (i in 1 until clean.size) edges.add(Edge(clean[i - 1], clean[i], label))
+                continue
+            }
+            val number = value.find(line)
+            if (number != null && (kind == Kind.BARS || kind == Kind.PIE)) {
+                values.add(tidy(number.groupValues[1]) to number.groupValues[2].replace(',', '.').toFloat())
+                continue
+            }
+            if (!line.endsWith(':')) items.add(tidy(line))
+        }
+        val chain = if (edges.isEmpty()) emptyList() else (listOf(edges.first().from) + edges.map { it.to }).distinct()
+        val list = items.ifEmpty { chain }
+        return when (kind) {
+            Kind.BARS, Kind.PIE ->
+                if (values.size >= 2) Diagram(kind, title, values = values.take(8)) else null
+            Kind.FLOW, Kind.MIND -> when {
+                edges.isNotEmpty() -> Diagram(kind, title, edges = edges.distinct().take(24))
+                items.size >= 2 -> Diagram(Kind.STEPS, title, items = items.take(10))
+                else -> null
+            }
+            Kind.CYCLE, Kind.STEPS ->
+                if (list.size >= 2) Diagram(kind, title, items = list.take(if (kind == Kind.CYCLE) 8 else 10)) else null
+        }
+    }
+
+    /** Если пользователь сам перечислил связи или числа, модель не нужна. */
+    fun heading(topic: String, kind: Kind): String {
+        val word = if (kind == Kind.BARS || kind == Kind.PIE) "Диаграмма" else "Схема"
+        return "$word $topic".trim()
+    }
+
+    fun inline(topic: String, kind: Kind): Diagram? {
+        val title = topic.substringBefore(':', "").trim()
+        val body = if (':' in topic) topic.substringAfter(':') else topic
+        if (arrow.containsMatchIn(body)) {
+            val use = if (kind == Kind.BARS || kind == Kind.PIE) Kind.FLOW else kind
+            return parse(body.split(Regex("[;\\n]|,(?!\\d)")).joinToString("\n"), use, heading(title, use))
+        }
+        if (kind == Kind.BARS || kind == Kind.PIE) {
+            val pairs = Regex("([\\p{L}][\\p{L} \\-]{0,40}?)\\s*[:=—–-]?\\s*(\\d+(?:[.,]\\d+)?)\\s*%?(?=\\s*(?:[,;\\n]|\\sи\\s|$))")
+                .findAll(body).map { tidy(it.groupValues[1].removePrefix("и ")) to it.groupValues[2].replace(',', '.').toFloat() }
+                .filter { it.first.isNotEmpty() }.toList()
+            return if (pairs.size >= 2) Diagram(kind, heading(title, kind), values = pairs.take(8)) else null
+        }
+        if (title.isNotEmpty() && (kind == Kind.STEPS || kind == Kind.CYCLE)) {
+            val parts = body.split(Regex("[;,\\n]")).map { tidy(it) }.filter { it.isNotEmpty() }
+            if (parts.size >= 3) return Diagram(kind, heading(title, kind), items = parts.take(8))
+        }
+        return null
+    }
+
+    // ---------- раскладка ----------
+
+    const val WIDTH = 1080f
+    private val palette = intArrayOf(
+        argb(0xFF7C5CFF), argb(0xFF1FA9D6), argb(0xFF1DB98A), argb(0xFFE8803A),
+        argb(0xFFD9529C), argb(0xFF4D7CFE), argb(0xFFB49A1F), argb(0xFF8C5AD6)
+    )
+    private val ink = argb(0xFF1B1E35)
+    private val paper = argb(0xFFF7F8FF)
+    private val wire = argb(0xFF6A6F99)
+
+    fun interface Measure {
+        fun width(text: String, size: Float, bold: Boolean): Float
+    }
+
+    class Layout(val height: Float, val paint: (Painter) -> Unit)
+
+    fun wrap(text: String, size: Float, bold: Boolean, max: Float, measure: Measure): List<String> {
+        val lines = mutableListOf<String>()
+        var line = ""
+        for (word in text.split(' ').filter { it.isNotEmpty() }) {
+            var rest = word
+            while (measure.width(rest, size, bold) > max && rest.length > 2) {
+                var cut = rest.length - 1
+                while (cut > 1 && measure.width(rest.substring(0, cut) + "-", size, bold) > max) cut--
+                if (line.isNotEmpty()) { lines.add(line); line = "" }
+                lines.add(rest.substring(0, cut) + "-")
+                rest = rest.substring(cut)
+            }
+            val next = if (line.isEmpty()) rest else "$line $rest"
+            if (measure.width(next, size, bold) <= max) line = next
+            else {
+                lines.add(line)
+                line = rest
+            }
+        }
+        if (line.isNotEmpty()) lines.add(line)
+        return lines.ifEmpty { listOf("") }
+    }
+
+    private class Box(val lines: List<String>, val w: Float, var x: Float = 0f, var y: Float = 0f) {
+        val h = lines.size * 36f + 40f
+        val cx get() = x + w / 2
+        val cy get() = y + h / 2
+    }
+
+    private fun box(text: String, w: Float, measure: Measure) = Box(wrap(text, 29f, true, w - 32f, measure), w)
+
+    private fun draw(p: Painter, b: Box, color: Int) {
+        p.rect(b.x + 4f, b.y + 8f, b.w, b.h, ink.alpha(0.10f), 24f)
+        p.rect(b.x, b.y, b.w, b.h, color, 24f)
+        b.lines.forEachIndexed { i, line -> p.text(line, b.cx, b.y + 38f + i * 36f, 29f, argb(0xFFFFFFFF), bold = true) }
+    }
+
+    private fun arrowTo(p: Painter, x1: Float, y1: Float, x2: Float, y2: Float, color: Int = wire) {
+        val length = hypot(x2 - x1, y2 - y1)
+        if (length < 1f) return
+        val ux = (x2 - x1) / length
+        val uy = (y2 - y1) / length
+        p.line(x1, y1, x2 - ux * 14f, y2 - uy * 14f, 5f, color)
+        p.polygon(floatArrayOf(x2, y2, x2 - ux * 22f - uy * 12f, y2 - uy * 22f + ux * 12f,
+            x2 - ux * 22f + uy * 12f, y2 - uy * 22f - ux * 12f), color)
+    }
+
+    fun layout(d: Diagram, measure: Measure): Layout {
+        val heading = wrap(d.title.replaceFirstChar { it.uppercase() }, 46f, true, WIDTH - 100f, measure)
+        val top = 60f + heading.size * 58f + 30f
+        val body = when (d.kind) {
+            Kind.FLOW -> flow(d, top, measure)
+            Kind.CYCLE -> cycle(d, top, measure)
+            Kind.STEPS -> steps(d, top, measure)
+            Kind.MIND -> mind(d, top, measure)
+            Kind.BARS -> bars(d, top, measure)
+            Kind.PIE -> pie(d, top, measure)
+        }
+        return Layout(maxOf(body.height, 640f)) { p ->
+            p.rect(0f, 0f, p.width, p.height, paper)
+            heading.forEachIndexed { i, line -> p.text(line, WIDTH / 2, 70f + i * 58f, 46f, ink, bold = true) }
+            body.paint(p)
+        }
+    }
+
+    private fun flow(d: Diagram, top: Float, measure: Measure): Layout {
+        val names = d.edges.flatMap { listOf(it.from, it.to) }.distinct()
+        // Обратные связи (петли) не участвуют в расчёте этажей
+        val back = mutableSetOf<Edge>()
+        val state = HashMap<String, Int>()
+        fun visit(n: String) {
+            state[n] = 1
+            d.edges.filter { it.from == n }.forEach { e ->
+                if (state[e.to] == 1) back.add(e) else if (state[e.to] == null) visit(e.to)
+            }
+            state[n] = 2
+        }
+        names.forEach { if (state[it] == null) visit(it) }
+        val depth = names.associateWith { 0 }.toMutableMap()
+        repeat(names.size) {
+            d.edges.filterNot { it in back }.forEach { e -> depth[e.to] = maxOf(depth.getValue(e.to), depth.getValue(e.from) + 1) }
+        }
+        val rows = names.groupBy { depth.getValue(it) }.toSortedMap().values.flatMap { it.chunked(3) }
+        val boxes = HashMap<String, Box>()
+        val row = HashMap<String, Int>()
+        var y = top
+        rows.forEachIndexed { r, members ->
+            val w = minOf(440f, (WIDTH - 120f - 36f * (members.size - 1)) / members.size)
+            val made = members.map { box(it, w, measure) }
+            var x = (WIDTH - (w * made.size + 36f * (made.size - 1))) / 2
+            made.forEachIndexed { i, b ->
+                b.x = x
+                b.y = y
+                x += w + 36f
+                boxes[members[i]] = b
+                row[members[i]] = r
+            }
+            y += made.maxOf { it.h } + 100f
+        }
+        return Layout(y - 40f) { p ->
+            val labels = mutableListOf<Triple<String, Float, Float>>()
+            var lane = 0
+            d.edges.forEach { e ->
+                val a = boxes.getValue(e.from)
+                val b = boxes.getValue(e.to)
+                val step = row.getValue(e.to) - row.getValue(e.from)
+                if (step == 1) {
+                    arrowTo(p, a.cx, a.y + a.h, b.cx, b.y - 4f)
+                    if (e.label.isNotEmpty()) labels.add(Triple(e.label, (a.cx + b.cx) / 2, (a.y + a.h + b.y) / 2))
+                } else {
+                    // Через этажи и назад ведём по краю листа, чтобы не резать блоки
+                    val x = WIDTH - 24f - (lane++ % 3) * 14f
+                    p.line(a.x + a.w, a.cy, x, a.cy, 4f, wire.alpha(0.7f))
+                    p.line(x, a.cy, x, b.cy + 14f, 4f, wire.alpha(0.7f))
+                    arrowTo(p, x, b.cy + 14f, b.x + b.w + 2f, b.cy + 14f, wire.alpha(0.85f))
+                    if (e.label.isNotEmpty()) labels.add(Triple(e.label, x - 70f, (a.cy + b.cy) / 2))
+                }
+            }
+            names.forEach { draw(p, boxes.getValue(it), palette[row.getValue(it) % palette.size]) }
+            labels.forEach { (text, x, ly) ->
+                val w = p.measure(text, 24f) + 20f
+                p.rect(x - w / 2, ly - 18f, w, 36f, paper, 12f)
+                p.text(text, x, ly, 24f, wire)
+            }
+        }
+    }
+
+    private fun cycle(d: Diagram, top: Float, measure: Measure): Layout {
+        val n = d.items.size
+        val boxes = d.items.map { box(it, if (n > 6) 260f else 300f, measure) }
+        val radius = 370f
+        val cy = top + radius + 80f
+        boxes.forEachIndexed { i, b ->
+            val a = -PI.toFloat() / 2 + i * 2 * PI.toFloat() / n
+            b.x = WIDTH / 2 + cos(a) * radius - b.w / 2
+            b.y = cy + sin(a) * radius - b.h / 2
+        }
+        return Layout(cy + radius + 130f) { p ->
+            for (i in 0 until n) {
+                val a = -PI.toFloat() / 2 + (i + 0.5f) * 2 * PI.toFloat() / n
+                val inner = radius * if (n <= 3) 0.62f else 0.92f
+                val x = WIDTH / 2 + cos(a) * inner
+                val y = cy + sin(a) * inner
+                arrowTo(p, x + sin(a) * 42f, y - cos(a) * 42f, x - sin(a) * 42f, y + cos(a) * 42f, palette[i % palette.size])
+            }
+            boxes.forEachIndexed { i, b -> draw(p, b, palette[i % palette.size]) }
+        }
+    }
+
+    private fun steps(d: Diagram, top: Float, measure: Measure): Layout {
+        var y = top
+        val boxes = d.items.map { item ->
+            box(item, 840f, measure).also {
+                it.x = 190f
+                it.y = y
+                y += it.h + 56f
+            }
+        }
+        return Layout(y + 10f) { p ->
+            p.line(105f, boxes.first().cy, 105f, boxes.last().cy, 8f, wire.alpha(0.35f))
+            boxes.forEachIndexed { i, b ->
+                val color = palette[i % palette.size]
+                p.line(105f, b.cy, b.x, b.cy, 5f, color)
+                p.oval(105f, b.cy, 44f, 44f, color)
+                p.text("${i + 1}", 105f, b.cy, 34f, argb(0xFFFFFFFF), bold = true)
+                draw(p, b, color)
+            }
+        }
+    }
+
+    private fun mind(d: Diagram, top: Float, measure: Measure): Layout {
+        val targets = d.edges.map { it.to }.toSet()
+        val center = d.edges.firstOrNull { it.from !in targets }?.from ?: d.edges.first().from
+        val branches = d.edges.filter { it.from == center }.map { it.to }.distinct()
+        fun children(of: String) = d.edges.filter { it.from == of && it.to != center }.map { it.to }
+        val root = box(center, 420f, measure).also {
+            it.x = (WIDTH - it.w) / 2
+            it.y = top
+        }
+        class Card(val head: List<String>, val body: List<String>, val x: Float, val y: Float) {
+            val h = 36f + head.size * 38f + body.size * 34f + if (body.isEmpty()) 0f else 16f
+        }
+        val bottom = floatArrayOf(root.y + root.h + 60f, root.y + root.h + 60f)
+        val cards = branches.map { branch ->
+            val side = if (bottom[0] <= bottom[1]) 0 else 1
+            val head = wrap(branch, 30f, true, 400f, measure)
+            val body = children(branch).flatMap { child ->
+                wrap(child, 26f, false, 380f, measure).mapIndexed { i, line -> if (i == 0) "• $line" else "   $line" }
+            }
+            Card(head, body, if (side == 0) 40f else 580f, bottom[side]).also { bottom[side] += it.h + 34f }
+        }
+        return Layout(maxOf(bottom[0], bottom[1]) + 20f) { p ->
+            if (cards.isNotEmpty()) p.line(540f, root.y + root.h, 540f, cards.maxOf { it.y } + 36f, 6f, wire.alpha(0.5f))
+            cards.forEachIndexed { i, card ->
+                val color = palette[(i + 1) % palette.size]
+                p.line(540f, card.y + 36f, if (card.x < 540f) card.x + 460f else card.x, card.y + 36f, 6f, color)
+                p.rect(card.x, card.y, 460f, card.h, argb(0xFFFFFFFF), 24f)
+                p.rect(card.x, card.y, 460f, 24f + card.head.size * 38f, color, 24f)
+                p.rect(card.x, card.y, 460f, card.h, color, 24f, stroke = 3f)
+                card.head.forEachIndexed { k, line -> p.text(line, card.x + 230f, card.y + 32f + k * 38f, 30f, argb(0xFFFFFFFF), bold = true) }
+                card.body.forEachIndexed { k, line ->
+                    p.text(line, card.x + 28f, card.y + 52f + card.head.size * 38f + k * 34f, 26f, ink, center = false)
+                }
+            }
+            draw(p, root, palette[0])
+        }
+    }
+
+    private fun number(v: Float) = if (v == v.toLong().toFloat()) v.toLong().toString() else "%.1f".format(v)
+
+    private fun bars(d: Diagram, top: Float, measure: Measure): Layout {
+        val max = d.values.maxOf { it.second }.coerceAtLeast(0.0001f)
+        val labels = d.values.map { wrap(it.first, 29f, false, 270f, measure) }
+        var y = top
+        val rows = labels.map { lines ->
+            val h = maxOf(80f, lines.size * 36f + 24f)
+            (y to h).also { y += h + 26f }
+        }
+        return Layout(y + 20f) { p ->
+            d.values.forEachIndexed { i, (_, v) ->
+                val (ry, h) = rows[i]
+                labels[i].forEachIndexed { k, line ->
+                    p.text(line, 40f, ry + h / 2 + (k - (labels[i].size - 1) / 2f) * 36f, 29f, ink, center = false)
+                }
+                val w = maxOf(10f, 590f * v / max)
+                p.rect(330f, ry, 590f, h, ink.alpha(0.05f), 18f)
+                p.rect(330f, ry, w, h, palette[i % palette.size], 18f)
+                p.text(number(v), 936f, ry + h / 2, 30f, ink, bold = true, center = false)
+            }
+        }
+    }
+
+    private fun pie(d: Diagram, top: Float, measure: Measure): Layout {
+        val total = d.values.sumOf { it.second.toDouble() }.toFloat().coerceAtLeast(0.0001f)
+        val cy = top + 340f
+        val legend = d.values.map { (name, v) ->
+            wrap("$name — ${number(v)} (${(v * 100 / total + 0.5f).toInt()}%)", 30f, false, 860f, measure)
+        }
+        val height = cy + 380f + legend.sumOf { it.size * 40 + 22 } + 30f
+        return Layout(height) { p ->
+            var start = -PI.toFloat() / 2
+            d.values.forEachIndexed { i, (_, v) ->
+                val sweep = v / total * 2 * PI.toFloat()
+                val parts = maxOf(2, (sweep * 24).toInt())
+                val points = FloatArray((parts + 2) * 2)
+                points[0] = WIDTH / 2
+                points[1] = cy
+                for (k in 0..parts) {
+                    val a = start + sweep * k / parts
+                    points[(k + 1) * 2] = WIDTH / 2 + cos(a) * 320f
+                    points[(k + 1) * 2 + 1] = cy + sin(a) * 320f
+                }
+                p.polygon(points, palette[i % palette.size])
+                start += sweep
+            }
+            p.oval(WIDTH / 2, cy, 150f, 150f, paper)
+            p.text(number(total), WIDTH / 2, cy, 54f, ink, bold = true)
+            var y = cy + 400f
+            legend.forEachIndexed { i, lines ->
+                p.rect(80f, y - 18f, 36f, 36f, palette[i % palette.size], 10f)
+                lines.forEach { line ->
+                    p.text(line, 140f, y, 30f, ink, center = false)
+                    y += 40f
+                }
+                y += 22f
+            }
+        }
+    }
+}
+EOF
+
+cat << 'EOF' > "$PKG/Art.kt"
+package com.example.agent
+
+import kotlin.math.PI
+import kotlin.math.cos
+import kotlin.math.sin
+import kotlin.random.Random
+
+/** Офлайн-рисунок по ключевым словам: пейзажи и космос, а без них абстракция. Нейросеть не нужна. */
+object Art {
+    const val SIZE = 1080f
+
+    // any: любое окончание; e(...): только перечисленные, чтобы «дом» не ловил «домашний», а «лес» — «лестницу»
+    private const val ANY = "[а-я]*"
+    private fun e(endings: String) = "(?:$endings)(?![а-я])"
+    private fun word(pattern: String) = Regex("(?<![а-яa-z])(?:$pattern)")
+
+    private val space = word("(?:космос|космич|планет|галактик|астронавт|вселенн|сатурн)$ANY|ракет${e("а|ы|у|ой|е")}|марс${e("а|е|у|иан$ANY|")}")
+    private val rocket = word("астронавт$ANY|ракет${e("а|ы|у|ой|е")}")
+    private val night = word("(?:ноч|звезд|лунн|полноч)$ANY|лун${e("а|у|ой|е|ы")}|месяц")
+    private val sunset = word("(?:закат|вечер|сумерк)$ANY")
+    private val dawn = word("(?:рассвет|восход)$ANY|утр${e("о|а|ом|у|енн$ANY")}")
+    private val sea = word("(?:морск|океан|озер|пляж|водопад)$ANY|мор${e("е|я|ю|ем|ей")}|рек${e("а|у|и|ой|е")}|вод${e("а|ы|у|ой|е")}")
+    private val mountains = word("(?:горн|холм|вулкан)$ANY|гор${e("а|ы|у|ой|ами|ах|е")}|скал${e("а|ы|у|ой|ами|ах|е|")}")
+    private val forest = word("(?:сосн|тайг|рощ)$ANY|лес${e("а|у|ом|е|ов|ами|ах|ной|ную|ные|ная|ных|ок|")}|" +
+        "дерев${e("о|а|у|ом|е|ья|ьев|ьями|ьях")}|ел${e("ь|и|ка|ки|ку|кой|ок")}|сад${e("а|у|ом|е|ы|")}")
+    private val city = word("(?:небоскреб|улиц|мегаполис)$ANY|город${e("а|у|ом|е|ов|ами|ской|ские|")}")
+    private val desert = word("(?:пустын|песк|дюн|бархан)$ANY|песок")
+    private val winter = word("(?:снег|снеж|мороз)$ANY|зим${e("а|у|ы|ой|е|н$ANY")}")
+    private val flowers = word("(?:ромашк|тюльпан)$ANY|цвет${e("ы|ок|ка|ов|очки|ами")}|пол${e("е|я|ю|ем|ей|ями")}|" +
+        "луг${e("а|у|ом|е|")}|роз${e("а|ы|у|ой|ами|")}")
+    private val house = word("(?:хижин|коттедж)$ANY|дом${e("а|у|ом|е|ов|ами|ах|ик$ANY|")}|изб${e("а|у|ы|ой|е|ушк$ANY")}|зам${e("ок|ка|ку|ком|ке")}")
+    private val boat = word("(?:лодк|корабл|парус|яхт)$ANY")
+    private val birds = word("(?:птиц|чайк|птичк)$ANY")
+    private val rainbow = word("радуг$ANY")
+    private val heart = word("(?:сердц|сердеч|любов)$ANY|люблю")
+    private val sun = word("(?:солнц|солнечн)$ANY")
+    private val clouds = word("(?:облак|облач)$ANY|туч${e("а|и|у|ей|ами|")}|неб${e("о|а|е|ом")}")
+
+    private fun normal(s: String) = s.lowercase().replace('ё', 'е')
+
+    /** Есть ли в описании то, что умеем рисовать. */
+    fun knows(description: String): Boolean {
+        val d = normal(description)
+        return listOf(space, night, sunset, dawn, sea, mountains, forest, city, desert, winter,
+            flowers, house, boat, birds, rainbow, heart, sun, clouds).any { it.containsMatchIn(d) }
+    }
+
+    fun draw(p: Painter, description: String, seed: Int = description.hashCode()) {
+        val d = normal(description)
+        val random = Random(seed)
+        fun has(r: Regex) = r.containsMatchIn(d)
+        if (!knows(d)) return abstract(p, random)
+        val isSpace = has(space)
+        val isNight = isSpace || has(night)
+        val evening = has(sunset)
+        val morning = has(dawn)
+        val snowy = has(winter)
+        val w = p.width
+        val h = p.height
+
+        val top = when {
+            evening -> argb(0xFF2B1B5E)
+            morning -> argb(0xFF4A6FB5)
+            isNight -> argb(0xFF060A24)
+            else -> argb(0xFF2F7FE0)
+        }
+        val low = when {
+            evening -> argb(0xFFFF8A4C)
+            morning -> argb(0xFFFFC7A0)
+            isNight -> argb(0xFF232B66)
+            else -> argb(0xFFBFE6FF)
+        }
+        p.gradient(0f, h * 0.72f, top, low)
+        p.gradient(h * 0.72f, h, low, low)
+
+        if (isNight) repeat(if (isSpace) 320 else 160) {
+            val r = 0.8f + random.nextFloat() * random.nextFloat() * 4f
+            p.oval(random.nextFloat() * w, random.nextFloat() * h * (if (isSpace) 1f else 0.6f), r, r,
+                argb(0xFFFFFFFF).alpha(0.35f + random.nextFloat() * 0.65f))
+        }
+        if (isSpace) return cosmos(p, random, has(rocket))
+
+        val sx = w * (0.68f + random.nextFloat() * 0.12f)
+        if (isNight) {
+            p.glow(sx, h * 0.2f, 230f, argb(0xFFBFD0FF).alpha(0.5f))
+            p.oval(sx, h * 0.2f, 76f, 76f, argb(0xFFF2F4FF))
+            p.oval(sx - 24f, h * 0.2f - 16f, 17f, 17f, argb(0xFFD5DBF2))
+            p.oval(sx + 22f, h * 0.2f + 26f, 12f, 12f, argb(0xFFD5DBF2))
+        } else {
+            val sy = if (evening || morning) h * 0.55f else h * 0.18f
+            val color = if (evening) argb(0xFFFFD27A) else argb(0xFFFFE66D)
+            p.glow(sx, sy, 320f, color.alpha(0.75f))
+            p.oval(sx, sy, 90f, 90f, color)
+        }
+
+        if (has(rainbow)) {
+            val colors = longArrayOf(0xFFFF4D4D, 0xFFFF9F40, 0xFFFFE14D, 0xFF4DD96A, 0xFF4DB8FF, 0xFF4D6BFF, 0xFF9D5CFF)
+            colors.forEachIndexed { i, c ->
+                val radius = w * 0.46f - i * 20f
+                var px = w * 0.42f - radius
+                var py = h * 0.66f
+                for (k in 1..60) {
+                    val a = PI.toFloat() * (1f - k / 60f)
+                    val x = w * 0.42f + cos(a) * radius
+                    val y = h * 0.66f - sin(a) * radius
+                    p.line(px, py, x, y, 21f, argb(c).alpha(0.75f))
+                    px = x
+                    py = y
+                }
+            }
+        }
+
+        if (!isNight || has(clouds)) repeat(if (has(clouds)) 6 else 3) {
+            val x = random.nextFloat() * w
+            val y = h * (0.08f + random.nextFloat() * 0.25f)
+            val s = 36f + random.nextFloat() * 34f
+            val color = if (evening) argb(0xFFFFB8A0).alpha(0.75f) else argb(0xFFFFFFFF).alpha(if (isNight) 0.18f else 0.85f)
+            p.rect(x - s * 2f, y, s * 4f, s, color, s / 2)
+            p.oval(x - s * 0.6f, y, s, s * 0.85f, color)
+            p.oval(x + s * 0.7f, y + s * 0.1f, s * 0.75f, s * 0.6f, color)
+        }
+
+        fun ridge(base: Float, rise: Float, color: Int, peaks: Int, snow: Boolean) {
+            val points = mutableListOf(0f, h, 0f, base)
+            val tops = mutableListOf<Pair<Float, Float>>()
+            for (i in 0 until peaks) {
+                val x = w * (i + 0.5f + (random.nextFloat() - 0.5f) * 0.4f) / peaks
+                val y = base - rise * (0.55f + random.nextFloat() * 0.45f)
+                points.addAll(listOf(x, y, w * (i + 1f) / peaks, base - rise * random.nextFloat() * 0.25f))
+                tops.add(x to y)
+            }
+            points.addAll(listOf(w, h))
+            p.polygon(points.toFloatArray(), color)
+            if (snow) tops.forEach { (x, y) ->
+                p.polygon(floatArrayOf(x, y, x + rise * 0.16f, y + rise * 0.24f, x + rise * 0.05f, y + rise * 0.19f,
+                    x - rise * 0.04f, y + rise * 0.26f, x - rise * 0.14f, y + rise * 0.2f), argb(0xFFF4F8FF))
+            }
+        }
+
+        fun shade(day: Long, dusk: Long, dark: Long) = argb(if (isNight) dark else if (evening) dusk else day)
+
+        if (has(mountains)) {
+            ridge(h * 0.68f, h * 0.34f, shade(0xFF6E86B8, 0xFF6B3F78, 0xFF1B2350), 3, true)
+            ridge(h * 0.72f, h * 0.2f, shade(0xFF4E6A8F, 0xFF4A2A60, 0xFF121A3A), 4, false)
+        }
+
+        if (has(city)) {
+            var x = 0f
+            while (x < w) {
+                val bw = 80f + random.nextFloat() * 90f
+                val bh = h * (0.14f + random.nextFloat() * 0.3f)
+                val by = h * 0.74f - bh
+                p.rect(x, by, bw - 8f, bh + h * 0.3f, shade(0xFF3E4A6B, 0xFF2E1D4A, 0xFF0D1028), 6f)
+                var wy = by + 20f
+                while (wy < h * 0.72f) {
+                    var wx = x + 14f
+                    while (wx < x + bw - 34f) {
+                        if (random.nextFloat() < if (isNight || evening) 0.5f else 0.8f) p.rect(wx, wy, 16f, 22f,
+                            if (isNight || evening) argb(0xFFFFDC7A) else argb(0xFFBFE0FF), 3f)
+                        wx += 32f
+                    }
+                    wy += 42f
+                }
+                x += bw
+            }
+        }
+
+        val horizon = h * 0.7f
+        val water = has(sea) || has(boat)
+        if (water) {
+            p.gradient(horizon, h, shade(0xFF2E8FCB, 0xFF8A3F6E, 0xFF12204A), shade(0xFF0E4A7A, 0xFF2A1745, 0xFF050A1E))
+            val shine = if (isNight) argb(0xFFDCE4FF) else argb(0xFFFFE9B0)
+            repeat(70) {
+                val y = horizon + 12f + random.nextFloat() * (h - horizon - 24f)
+                val near = (y - horizon) / (h - horizon)
+                val mirrored = it % 2 == 0
+                val x = if (mirrored) sx + (random.nextFloat() - 0.5f) * (90f + near * 260f) else random.nextFloat() * w
+                val len = 18f + near * 70f * random.nextFloat()
+                p.line(x - len, y, x + len, y, 3f + near * 5f, shine.alpha(if (mirrored) 0.65f else 0.22f))
+            }
+        } else {
+            val ground = when {
+                snowy -> argb(0xFFE9F1FF)
+                has(desert) -> shade(0xFFE8B86A, 0xFFB96A45, 0xFF4A3A55)
+                has(city) -> shade(0xFF4A5568, 0xFF2C2244, 0xFF0A0C1E)
+                else -> shade(0xFF4FA85A, 0xFF5A4A52, 0xFF10232A)
+            }
+            val points = mutableListOf(0f, h, 0f, h * 0.76f)
+            for (i in 0..20) {
+                val x = w * i / 20f
+                points.addAll(listOf(x, h * 0.75f + sin(i / 20f * 7f + random.nextFloat() * 0.2f) * h * 0.028f))
+            }
+            points.addAll(listOf(w, h))
+            p.polygon(points.toFloatArray(), ground)
+            if (has(desert)) p.polygon(floatArrayOf(0f, h, 0f, h * 0.9f, w * 0.35f, h * 0.82f, w * 0.75f, h * 0.93f, w, h * 0.86f, w, h),
+                shade(0xFFD29B52, 0xFF97513B, 0xFF382A44))
+        }
+
+        if (has(forest) || (snowy && !water)) {
+            val dark = shade(0xFF1F6B45, 0xFF2B2440, 0xFF081A1E)
+            repeat(if (has(forest)) 22 else 7) {
+                val x = random.nextFloat() * w
+                // при воде и доме лес растёт по краям, чтобы не закрывать вид
+                val at = if (water || has(house)) (if (it % 2 == 0) x * 0.24f else w - x * 0.24f) else x
+                val base = h * (0.74f + random.nextFloat() * 0.17f)
+                val tall = 100f + (base - h * 0.74f) * 1.1f
+                p.rect(at - 7f, base - 24f, 14f, 34f, argb(0xFF4A3328), 3f)
+                for (k in 0..2) {
+                    val y = base - 20f - k * tall * 0.26f
+                    val half = tall * (0.34f - k * 0.07f)
+                    p.polygon(floatArrayOf(at - half, y, at, y - tall * 0.48f, at + half, y), dark)
+                    if (snowy) p.polygon(floatArrayOf(at - half * 0.45f, y - tall * 0.27f, at, y - tall * 0.48f, at + half * 0.45f, y - tall * 0.27f),
+                        argb(0xFFF4F8FF))
+                }
+            }
+        }
+
+        if (has(flowers) && !water) {
+            val colors = longArrayOf(0xFFFFFFFF, 0xFFFF6B9A, 0xFFFFD84D, 0xFFB58CFF, 0xFFFF6B5A)
+            repeat(46) {
+                val x = random.nextFloat() * w
+                val y = h * (0.8f + random.nextFloat() * 0.18f)
+                val r = 7f + (y - h * 0.8f) * 0.055f
+                p.line(x, y, x, y + r * 3f, 4f, argb(0xFF2E7D4A))
+                val color = argb(colors[it % colors.size])
+                for (k in 0 until 6) {
+                    val a = k * PI.toFloat() / 3
+                    p.oval(x + cos(a) * r, y + sin(a) * r, r * 0.72f, r * 0.72f, color)
+                }
+                p.oval(x, y, r * 0.55f, r * 0.55f, argb(0xFFFFB020))
+            }
+        }
+
+        if (has(house)) {
+            val x = w * 0.42f
+            val y = h * (if (water) 0.56f else 0.66f)
+            if (water) p.polygon(floatArrayOf(x - 190f, h * 0.76f, x - 90f, y + 140f, x + 260f, y + 140f, x + 330f, h * 0.76f), shade(0xFF4FA85A, 0xFF3F2E48, 0xFF0C1C22))
+            p.rect(x, y, 200f, 150f, shade(0xFFD9895B, 0xFF8A4F5A, 0xFF3A2C48), 6f)
+            p.polygon(floatArrayOf(x - 28f, y + 6f, x + 100f, y - 100f, x + 228f, y + 6f), shade(0xFFA8443C, 0xFF5A2A4A, 0xFF241A36))
+            if (snowy) p.polygon(floatArrayOf(x - 28f, y + 6f, x + 100f, y - 100f, x + 228f, y + 6f, x + 100f, y - 70f), argb(0xFFF4F8FF))
+            val lit = if (isNight || evening) argb(0xFFFFD66B) else argb(0xFFBFE6FF)
+            if (isNight || evening) p.glow(x + 56f, y + 62f, 90f, lit.alpha(0.6f))
+            p.rect(x + 30f, y + 36f, 52f, 52f, lit, 6f)
+            p.rect(x + 122f, y + 56f, 48f, 94f, argb(0xFF4A2E2A), 6f)
+        }
+
+        if (has(boat)) {
+            val x = w * 0.32f
+            val y = h * 0.82f
+            p.polygon(floatArrayOf(x - 140f, y, x + 150f, y, x + 100f, y + 56f, x - 92f, y + 56f), shade(0xFF7A3E2E, 0xFF3A1D30, 0xFF1A1020))
+            p.line(x, y, x, y - 220f, 8f, argb(0xFF2A1A1A))
+            p.polygon(floatArrayOf(x + 8f, y - 214f, x + 8f, y - 20f, x + 130f, y - 20f), argb(0xFFF7F3E8))
+            p.polygon(floatArrayOf(x - 8f, y - 180f, x - 8f, y - 20f, x - 96f, y - 20f), argb(0xFFE5DCC8))
+        }
+
+        if (has(birds)) repeat(7) {
+            val x = w * (0.12f + random.nextFloat() * 0.6f)
+            val y = h * (0.15f + random.nextFloat() * 0.25f)
+            val s = 14f + random.nextFloat() * 22f
+            val color = argb(if (isNight) 0xFFC8D0F0 else 0xFF23283F)
+            p.line(x - s, y - s * 0.35f, x, y, 5f, color)
+            p.line(x, y, x + s, y - s * 0.35f, 5f, color)
+        }
+
+        if (has(heart)) heart(p, w * 0.45f, h * 0.36f, 190f, argb(0xFFFF4D7A))
+
+        if (snowy) repeat(220) {
+            val r = 2f + random.nextFloat() * 5f
+            p.oval(random.nextFloat() * w, random.nextFloat() * h, r, r, argb(0xFFFFFFFF).alpha(0.55f + random.nextFloat() * 0.4f))
+        }
+    }
+
+    private fun heart(p: Painter, x: Float, y: Float, s: Float, color: Int) {
+        val points = FloatArray(128)
+        for (i in 0 until 64) {
+            val t = i / 64f * 2 * PI.toFloat()
+            val st = sin(t)
+            points[i * 2] = x + 16f * st * st * st * s / 16f
+            points[i * 2 + 1] = y - (13f * cos(t) - 5f * cos(2 * t) - 2f * cos(3 * t) - cos(4 * t)) * s / 16f
+        }
+        p.glow(x, y, s * 2f, color.alpha(0.55f))
+        p.polygon(points, color)
+    }
+
+    private fun cosmos(p: Painter, random: Random, rocket: Boolean) {
+        val w = p.width
+        val h = p.height
+        p.glow(w * 0.2f, h * 0.25f, w * 0.6f, argb(0xFF8A3CFF).alpha(0.4f))
+        p.glow(w * 0.85f, h * 0.7f, w * 0.6f, argb(0xFF1FA9D6).alpha(0.32f))
+        val x = w * 0.45f
+        val y = h * 0.48f
+        fun ring(from: Float, to: Float) {
+            for (k in 0 until 3) {
+                var a = from
+                while (a < to) {
+                    val b = a + 0.12f
+                    val rx = 330f + k * 30f
+                    fun px(t: Float) = x + cos(t) * rx * 0.96f - sin(t) * rx * 0.25f * 0.28f
+                    fun py(t: Float) = y + cos(t) * rx * 0.28f + sin(t) * rx * 0.25f * 0.96f
+                    p.line(px(a), py(a), px(b), py(b), 13f - k * 3f, argb(0xFFFFD9A0).alpha(0.85f - k * 0.2f))
+                    a = b
+                }
+            }
+        }
+        ring(PI.toFloat(), 2 * PI.toFloat())
+        p.glow(x, y, 340f, argb(0xFFFF9F6B).alpha(0.45f))
+        p.oval(x, y, 200f, 200f, argb(0xFFE9835A))
+        for (k in -2..2) {
+            val band = y + k * 62f
+            val half = kotlin.math.sqrt((200f * 200f - (k * 62f) * (k * 62f)).coerceAtLeast(0f)) - 16f
+            p.line(x - half, band, x + half, band, 24f, argb(if (k % 2 == 0) 0xFFF4B07A else 0xFFC95F55).alpha(0.8f))
+        }
+        ring(0f, PI.toFloat())
+        val mx = w * 0.82f
+        val my = h * 0.2f
+        p.glow(mx, my, 150f, argb(0xFF7FC4FF).alpha(0.5f))
+        p.oval(mx, my, 70f, 70f, argb(0xFF5A8FE0))
+        p.oval(mx - 18f, my - 14f, 24f, 18f, argb(0xFF66C98A))
+        p.oval(mx + 26f, my + 22f, 18f, 14f, argb(0xFF66C98A))
+        if (rocket) {
+            val rx = w * 0.76f
+            val ry = h * 0.72f
+            p.glow(rx - 70f, ry + 120f, 110f, argb(0xFFFFB347).alpha(0.9f))
+            p.polygon(floatArrayOf(rx - 40f, ry + 56f, rx - 110f, ry + 170f, rx - 6f, ry + 84f), argb(0xFFFFD84D))
+            p.polygon(floatArrayOf(rx + 100f, ry - 140f, rx + 72f, ry - 30f, rx - 10f, ry + 88f, rx - 60f, ry + 56f, rx + 6f, ry - 80f), argb(0xFFF2F4FF))
+            p.polygon(floatArrayOf(rx + 100f, ry - 140f, rx + 90f, ry - 100f, rx + 58f, ry - 112f), argb(0xFFFF5C6B))
+            p.polygon(floatArrayOf(rx - 14f, ry - 30f, rx - 84f, ry + 20f, rx - 56f, ry + 46f), argb(0xFFFF5C6B))
+            p.polygon(floatArrayOf(rx + 50f, ry + 6f, rx + 44f, ry + 92f, rx + 10f, ry + 62f), argb(0xFFFF5C6B))
+            p.oval(rx + 38f, ry - 54f, 24f, 24f, argb(0xFF3DA5FF))
+        }
+    }
+
+    private fun abstract(p: Painter, random: Random) {
+        val w = p.width
+        val h = p.height
+        val colors = longArrayOf(0xFF7C5CFF, 0xFF22C3E6, 0xFFFF5CA8, 0xFFFFB547, 0xFF38D996)
+        p.gradient(0f, h, argb(0xFF12142B), argb(0xFF241B45))
+        repeat(9) {
+            p.glow(random.nextFloat() * w, random.nextFloat() * h, 200f + random.nextFloat() * 300f,
+                argb(colors[random.nextInt(colors.size)]).alpha(0.55f))
+        }
+        repeat(16) { k ->
+            val color = argb(colors[random.nextInt(colors.size)])
+            val base = h * random.nextFloat()
+            val amp = 40f + random.nextFloat() * 130f
+            val turns = 1f + random.nextFloat() * 2.5f
+            var px = 0f
+            var py = base
+            for (i in 1..60) {
+                val x = w * i / 60f
+                val y = base + sin(i / 60f * turns * 2 * PI.toFloat() + k) * amp
+                p.line(px, py, x, y, 2f + (k % 4) * 2f, color.alpha(0.55f))
+                px = x
+                py = y
+            }
+        }
+        repeat(40) {
+            val r = 6f + random.nextFloat() * 34f
+            p.oval(random.nextFloat() * w, random.nextFloat() * h, r, r,
+                argb(colors[random.nextInt(colors.size)]).alpha(0.75f), stroke = if (it % 3 == 0) 4f else 0f)
+        }
+    }
+}
+EOF
+
+cat << 'EOF' > "$PKG/Filters.kt"
+package com.example.agent
+
+/** Фильтры фото над массивом пикселей ARGB. Работают на телефоне без сети. */
+object Filters {
+    enum class Op(val title: String) {
+        GRAY("чёрно-белое"), SEPIA("сепия"), INVERT("негатив"), BRIGHT("ярче"), DARK("темнее"),
+        CONTRAST("контрастнее"), SOFT("мягче"), SATURATE("насыщеннее"), FADE("приглушённые цвета"),
+        WARM("теплее"), COOL("холоднее"), BLUR("размытие"), SHARPEN("резкость"), VIGNETTE("виньетка"),
+        SKETCH("карандаш"), COMIC("комикс"), PIXEL("пиксели"), FRAME("рамка"), SQUARE("квадрат"),
+        ROTATE_RIGHT("поворот вправо"), ROTATE_LEFT("поворот влево"), ROTATE_HALF("поворот на 180°"),
+        FLIP("отражение")
+    }
+
+    class Image(val width: Int, val height: Int, val pixels: IntArray)
+
+    private fun pack(r: Int, g: Int, b: Int) =
+        (0xFF shl 24) or (r.coerceIn(0, 255) shl 16) or (g.coerceIn(0, 255) shl 8) or b.coerceIn(0, 255)
+
+    private fun r(c: Int) = (c shr 16) and 0xFF
+    private fun g(c: Int) = (c shr 8) and 0xFF
+    private fun b(c: Int) = c and 0xFF
+    private fun luma(c: Int) = (r(c) * 77 + g(c) * 150 + b(c) * 29) shr 8
+
+    private fun map(image: Image, f: (Int) -> Int) =
+        Image(image.width, image.height, IntArray(image.pixels.size) { f(image.pixels[it]) })
+
+    private fun spread(c: Int, amount: Float): Int {
+        val y = luma(c)
+        return pack((y + (r(c) - y) * amount).toInt(), (y + (g(c) - y) * amount).toInt(), (y + (b(c) - y) * amount).toInt())
+    }
+
+    private fun contrast(c: Int, k: Float) =
+        pack(((r(c) - 128) * k + 128).toInt(), ((g(c) - 128) * k + 128).toInt(), ((b(c) - 128) * k + 128).toInt())
+
+    fun apply(image: Image, op: Op): Image {
+        val w = image.width
+        val h = image.height
+        val src = image.pixels
+        return when (op) {
+            Op.GRAY -> map(image) { val y = luma(it); pack(y, y, y) }
+            Op.SEPIA -> map(image) { val y = luma(it); pack((y * 1.08f + 18).toInt(), (y * 0.9f + 8).toInt(), (y * 0.66f).toInt()) }
+            Op.INVERT -> map(image) { pack(255 - r(it), 255 - g(it), 255 - b(it)) }
+            Op.BRIGHT -> map(image) { pack((r(it) * 1.12f + 22).toInt(), (g(it) * 1.12f + 22).toInt(), (b(it) * 1.12f + 22).toInt()) }
+            Op.DARK -> map(image) { pack((r(it) * 0.72f).toInt(), (g(it) * 0.72f).toInt(), (b(it) * 0.72f).toInt()) }
+            Op.CONTRAST -> map(image) { contrast(it, 1.35f) }
+            Op.SOFT -> map(image) { contrast(it, 0.75f) }
+            Op.SATURATE -> map(image) { spread(it, 1.5f) }
+            Op.FADE -> map(image) { spread(it, 0.55f) }
+            Op.WARM -> map(image) { pack(r(it) + 24, g(it) + 6, b(it) - 22) }
+            Op.COOL -> map(image) { pack(r(it) - 22, g(it) + 2, b(it) + 26) }
+            Op.BLUR -> blur(image, maxOf(2, maxOf(w, h) / 120))
+            Op.SHARPEN -> {
+                val soft = blur(image, 1).pixels
+                Image(w, h, IntArray(src.size) {
+                    val c = src[it]
+                    val s = soft[it]
+                    pack(r(c) * 2 - r(s), g(c) * 2 - g(s), b(c) * 2 - b(s))
+                })
+            }
+            Op.VIGNETTE -> Image(w, h, IntArray(src.size) {
+                val dx = (it % w) / w.toFloat() - 0.5f
+                val dy = (it / w) / h.toFloat() - 0.5f
+                val k = (1.25f - (dx * dx + dy * dy) * 2.4f).coerceIn(0.2f, 1f)
+                val c = src[it]
+                pack((r(c) * k).toInt(), (g(c) * k).toInt(), (b(c) * k).toInt())
+            })
+            Op.SKETCH -> {
+                val gray = apply(image, Op.GRAY)
+                val soft = blur(apply(gray, Op.INVERT), maxOf(2, maxOf(w, h) / 160)).pixels
+                Image(w, h, IntArray(src.size) {
+                    val base = gray.pixels[it] and 0xFF
+                    val dodge = minOf(255, base * 256 / (256 - (soft[it] and 0xFF)).coerceAtLeast(1))
+                    val y = dodge * dodge / 255 // линии чуть плотнее
+                    pack(y, y, y)
+                })
+            }
+            Op.COMIC -> {
+                val soft = blur(image, 1)
+                val gray = IntArray(src.size) { luma(soft.pixels[it]) }
+                Image(w, h, IntArray(src.size) {
+                    val x = it % w
+                    val y = it / w
+                    val edge = if (x == 0 || y == 0 || x == w - 1 || y == h - 1) 0
+                    else kotlin.math.abs(gray[it + 1] - gray[it - 1]) + kotlin.math.abs(gray[it + w] - gray[it - w])
+                    if (edge > 46) pack(20, 16, 30)
+                    else {
+                        val c = spread(soft.pixels[it], 1.45f)
+                        pack(r(c) / 52 * 52 + 26, g(c) / 52 * 52 + 26, b(c) / 52 * 52 + 26)
+                    }
+                })
+            }
+            Op.PIXEL -> {
+                val cell = maxOf(4, maxOf(w, h) / 64)
+                Image(w, h, IntArray(src.size) {
+                    val x = minOf(w - 1, (it % w) / cell * cell + cell / 2)
+                    val y = minOf(h - 1, (it / w) / cell * cell + cell / 2)
+                    src[y * w + x]
+                })
+            }
+            Op.FRAME -> {
+                val edge = maxOf(4, minOf(w, h) / 28)
+                Image(w, h, IntArray(src.size) {
+                    val x = it % w
+                    val y = it / w
+                    val depth = minOf(minOf(x, w - 1 - x), minOf(y, h - 1 - y))
+                    when {
+                        depth < edge -> pack(250, 248, 242)
+                        depth < edge + maxOf(2, edge / 6) -> pack(60, 50, 80)
+                        else -> src[it]
+                    }
+                })
+            }
+            Op.SQUARE -> {
+                val side = minOf(w, h)
+                val left = (w - side) / 2
+                val top = (h - side) / 2
+                Image(side, side, IntArray(side * side) { src[(top + it / side) * w + left + it % side] })
+            }
+            Op.ROTATE_RIGHT -> Image(h, w, IntArray(src.size) { src[(h - 1 - it % h) * w + it / h] })
+            Op.ROTATE_LEFT -> Image(h, w, IntArray(src.size) { src[(it % h) * w + (w - 1 - it / h)] })
+            Op.ROTATE_HALF -> Image(w, h, IntArray(src.size) { src[src.size - 1 - it] })
+            Op.FLIP -> Image(w, h, IntArray(src.size) { src[it / w * w + (w - 1 - it % w)] })
+        }
+    }
+
+    /** Размытие в два прохода: по строкам и по столбцам. */
+    private fun blur(image: Image, radius: Int): Image {
+        val w = image.width
+        val h = image.height
+        fun pass(from: IntArray, lines: Int, length: Int, index: (Int, Int) -> Int): IntArray {
+            val out = IntArray(from.size)
+            for (line in 0 until lines) {
+                var sr = 0
+                var sg = 0
+                var sb = 0
+                for (k in -radius..radius) {
+                    val c = from[index(line, k.coerceIn(0, length - 1))]
+                    sr += r(c); sg += g(c); sb += b(c)
+                }
+                val n = radius * 2 + 1
+                for (i in 0 until length) {
+                    out[index(line, i)] = pack(sr / n, sg / n, sb / n)
+                    val add = from[index(line, minOf(length - 1, i + radius + 1))]
+                    val drop = from[index(line, maxOf(0, i - radius))]
+                    sr += r(add) - r(drop); sg += g(add) - g(drop); sb += b(add) - b(drop)
+                }
+            }
+            return out
+        }
+        val rows = pass(image.pixels, h, w) { line, i -> line * w + i }
+        return Image(w, h, pass(rows, w, h) { line, i -> i * w + line })
+    }
+}
+EOF
+
+cat << 'EOF' > "$PKG/Studio.kt"
+package com.example.agent
+
+/** Понимает просьбы нарисовать картинку или схему и поправить фото. Осторожно: обычные вопросы не трогает. */
+object Studio {
+    sealed class Job {
+        data class Photo(val ops: List<Filters.Op>, val caption: String?) : Job()
+        data class Chart(val kind: Diagrams.Kind, val topic: String) : Job()
+        data class Picture(val description: String) : Job()
+    }
+
+    private val options = setOf(RegexOption.IGNORE_CASE, RegexOption.DOT_MATCHES_ALL)
+    private const val HELLO = "^\\s*(?:(?:джарвис|jai|слушай|а теперь|теперь|а|ну|и|ещё|еще|пожалуйста|можешь|а можешь)[\\s,:!]+)*"
+    private fun rx(s: String) = Regex(s, options)
+
+    private val verbs = rx(HELLO + "(?:сделай|сделать|добавь|поверни|повернуть|переверни|отрази|отзеркаль|обрежь|обрезать|" +
+        "размой|размыть|наложи|преврати|осветли|затемни|увеличь|уменьши|подпиши|отредактируй|примени|напиши на|убери цвет)")
+    private val photoWord = rx("фото|картинк|снимок|снимк|изображени|рисунок|рисунк")
+    private val caption = rx("(?:подпиши|подпись|напиши(?:\\s+на\\s+\\S+)?)\\D{0,30}?[«\"“]([^»\"”]{1,80})[»\"”]")
+
+    private val drawn = rx(HELLO + "(?:нарисуй|изобрази|нарисовать)[\\s,:]+(?:мне\\s+|нам\\s+)?")
+    private val generated = rx(HELLO + "(?:сгенерируй|создай|сделай|придумай|покажи)[\\s,:]+(?:мне\\s+|нам\\s+)?" +
+        "(?:красив\\S+\\s+)?(?:картинк[уи]|изображение|рисунок|арт(?![а-яё])|иллюстраци[юи]|обои|постер|аватарк[уи]|аватар(?![а-яё]))[\\s,:]*")
+    private val chart = rx(HELLO + "(?:нарисуй|сделай|построй|составь|создай|сгенерируй|начерти|изобрази)[\\s,:]+" +
+        "(?:мне\\s+|нам\\s+)?(?:(?!картинк)[а-яё]+(?:ую|ую|ной|ную)\\s+){0,2}" +
+        "(блок[- ]?схем[уы]|схем[уы]|диаграмм[уы]|график|майнд[- ]?карту|интеллект[- ]?карту|карту мыслей|" +
+        "ментальную карту|таймлайн|хронологию|инфографику)(?![а-яё])[\\s,:]*")
+
+    private fun ops(text: String): List<Filters.Op> {
+        val t = text.lowercase().replace('ё', 'е')
+        fun has(p: String) = Regex(p).containsMatchIn(t)
+        val found = mutableListOf<Filters.Op>()
+        fun add(op: Filters.Op, pattern: String) { if (has(pattern)) found.add(op) }
+        val less = "уменьш|убав|меньше|приглуш|снизь"
+        add(Filters.Op.GRAY, "черно[- ]?бел|(?<![а-я])ч/?б(?![а-я])|монохром|убери цвет")
+        add(Filters.Op.SEPIA, "сепи|в стиле ретро|под старину|старинн")
+        add(Filters.Op.INVERT, "негатив|инверт|инверси")
+        if (has("темнее|затемни") || (has("яркост") && has(less))) found.add(Filters.Op.DARK)
+        else add(Filters.Op.BRIGHT, "светлее|осветли|ярче(?! цвет)|яркост")
+        if (has("контраст")) found.add(if (has(less)) Filters.Op.SOFT else Filters.Op.CONTRAST)
+        if (has("насыщен|сочн|цвета? ярче|ярче цвет")) found.add(if (has(less)) Filters.Op.FADE else Filters.Op.SATURATE)
+        add(Filters.Op.WARM, "теплее|теплые тона|теплый")
+        add(Filters.Op.COOL, "холоднее|холодные тона|холодный")
+        add(Filters.Op.BLUR, "размой|размыт|размыть|блюр")
+        add(Filters.Op.SHARPEN, "резк|четче|четкост")
+        add(Filters.Op.VIGNETTE, "виньет")
+        add(Filters.Op.SKETCH, "карандаш|набросок|эскиз")
+        add(Filters.Op.COMIC, "комикс|мультяш|мультик|мультфильм")
+        add(Filters.Op.PIXEL, "пиксел|мозаик")
+        add(Filters.Op.FRAME, "рамк")
+        add(Filters.Op.SQUARE, "квадрат")
+        when {
+            has("на 180|вверх ногами|вверх тормашками") -> found.add(Filters.Op.ROTATE_HALF)
+            has("поверн|поворот") -> found.add(
+                if (has("влево|налево|против часовой")) Filters.Op.ROTATE_LEFT else Filters.Op.ROTATE_RIGHT
+            )
+        }
+        add(Filters.Op.FLIP, "отрази|отзеркаль|зеркал")
+        return found
+    }
+
+    fun refersBack(topic: String) = rx("^(?:по |для )?(?:это(?:го|й|му)?|этих|всего этого|выше|твоего ответа|последнего ответа)(?![а-яё])")
+        .containsMatchIn(topic.trim())
+
+    private val pictureTypes = setOf("jpg", "jpeg", "png", "webp", "gif", "bmp", "heic", "heif", "avif")
+
+    /** Что прислали. Тип от проводника бывает пустым или «octet-stream», тогда смотрим на расширение. */
+    fun kind(mime: String, name: String): String {
+        val ext = name.substringAfterLast('.', "").lowercase()
+        return when {
+            mime.startsWith("image/") && "svg" !in mime -> "image"
+            mime.startsWith("video/") -> "video"
+            mime.isNotEmpty() && mime != "application/octet-stream" && mime != "*/*" -> "file"
+            ext in pictureTypes -> "image"
+            ext in Brain.video -> "video"
+            else -> "file"
+        }
+    }
+
+    /** hasPhoto — в недавних сообщениях есть изображение, которое можно править. */
+    fun detect(message: String, hasPhoto: Boolean): Job? {
+        val text = message.trim()
+        if (text.length > 600) return null
+        if (hasPhoto && text.length <= 160 && verbs.containsMatchIn(text) &&
+            (text.length <= 60 || photoWord.containsMatchIn(text))
+        ) {
+            val words = caption.find(text)?.groupValues?.get(1)
+            val found = ops(if (words != null) text.replace(words, "") else text)
+            if (found.isNotEmpty() || words != null) return Job.Photo(found, words)
+        }
+        chart.find(text)?.let { m ->
+            val name = m.groupValues[1].lowercase()
+            val rest = text.substring(m.range.last + 1).trim().trimEnd('.', '!', '?')
+            val kind = when {
+                name.startsWith("диаграмм") || name == "график" || name.startsWith("инфограф") ->
+                    if (rx("кругов").containsMatchIn(m.value)) Diagrams.Kind.PIE else Diagrams.Kind.BARS
+                name.startsWith("майнд") || name.startsWith("интеллект") || name.contains("карт") -> Diagrams.Kind.MIND
+                name.startsWith("таймлайн") || name.startsWith("хронолог") -> Diagrams.Kind.STEPS
+                rx("(?<![а-яё])(?:цикл|круговорот)").containsMatchIn(rest) -> Diagrams.Kind.CYCLE
+                rx("(?<![а-яё])(?:этап|шаг|порядок)").containsMatchIn(rest) -> Diagrams.Kind.STEPS
+                else -> Diagrams.Kind.FLOW
+            }
+            // «График работы» — это расписание, а не диаграмма
+            val schedule = name == "график" && !rest.any { it.isDigit() } &&
+                !rx("рост|измен|зависимост|продаж|расход|доход|температур|численност|статистик|функци|цен").containsMatchIn(rest)
+            // Без темы или это расписание: пусть помощник ответит словами, а не рисует картинку «схему»
+            return if (rest.length >= 2 && !schedule) Job.Chart(kind, rest) else null
+        }
+        generated.find(text)?.let { return Job.Picture(text.substring(it.range.last + 1).trim().trimEnd('.', '!')) }
+        drawn.find(text)?.let {
+            val rest = text.substring(it.range.last + 1).trim().trimEnd('.', '!')
+            if (rest.length >= 2) return Job.Picture(rest)
+        }
+        return null
+    }
+}
+EOF
+
+cat << 'EOF' > "$PKG/Painting.kt"
+package com.example.agent
+
+import android.content.ContentValues
+import android.content.Context
+import android.graphics.Bitmap
+import android.graphics.BitmapFactory
+import android.graphics.Canvas
+import android.graphics.LinearGradient
+import android.graphics.Paint
+import android.graphics.Path
+import android.graphics.RadialGradient
+import android.graphics.Shader
+import android.graphics.Typeface
+import android.os.Build
+import android.provider.MediaStore
+import java.io.ByteArrayOutputStream
+import java.io.File
+
+/** Painter поверх холста Android: им рисуются и фон на экране, и картинки в файлы. */
+class NativePainter : Painter {
+    private var canvas = Canvas()
+    override var width = 0f
+        private set
+    override var height = 0f
+        private set
+    private val paint = Paint(Paint.ANTI_ALIAS_FLAG)
+    private val path = Path()
+    private val glows = HashMap<Int, RadialGradient>()
+
+    fun on(canvas: Canvas, width: Float, height: Float): NativePainter {
+        this.canvas = canvas
+        this.width = width
+        this.height = height
+        return this
+    }
+
+    private fun brush(color: Int, stroke: Float = 0f) {
+        paint.shader = null
+        paint.color = color
+        paint.style = if (stroke > 0f) Paint.Style.STROKE else Paint.Style.FILL
+        paint.strokeWidth = stroke
+        paint.strokeCap = Paint.Cap.ROUND
+    }
+
+    override fun rect(x: Float, y: Float, w: Float, h: Float, color: Int, radius: Float, stroke: Float) {
+        brush(color, stroke)
+        canvas.drawRoundRect(x, y, x + w, y + h, radius, radius, paint)
+    }
+
+    override fun oval(cx: Float, cy: Float, rx: Float, ry: Float, color: Int, stroke: Float) {
+        brush(color, stroke)
+        canvas.drawOval(cx - rx, cy - ry, cx + rx, cy + ry, paint)
+    }
+
+    override fun glow(cx: Float, cy: Float, radius: Float, color: Int) {
+        if (radius <= 0f) return
+        brush(color) // прозрачность берётся из цвета кисти, оттенок из градиента
+        val solid = color or (0xFF shl 24)
+        paint.shader = glows.getOrPut(solid) {
+            RadialGradient(0f, 0f, 100f, solid, solid and 0x00FFFFFF, Shader.TileMode.CLAMP)
+        }
+        canvas.save()
+        canvas.translate(cx, cy)
+        canvas.scale(radius / 100f, radius / 100f)
+        canvas.drawCircle(0f, 0f, 100f, paint)
+        canvas.restore()
+    }
+
+    override fun line(x1: Float, y1: Float, x2: Float, y2: Float, thickness: Float, color: Int) {
+        brush(color, thickness.coerceAtLeast(1f))
+        canvas.drawLine(x1, y1, x2, y2, paint)
+    }
+
+    override fun polygon(points: FloatArray, color: Int) {
+        if (points.size < 6) return
+        brush(color)
+        path.reset()
+        path.moveTo(points[0], points[1])
+        for (i in 2 until points.size step 2) path.lineTo(points[i], points[i + 1])
+        path.close()
+        canvas.drawPath(path, paint)
+    }
+
+    override fun gradient(y0: Float, y1: Float, top: Int, bottom: Int) {
+        brush(-1)
+        paint.shader = LinearGradient(0f, y0, 0f, y1, top, bottom, Shader.TileMode.CLAMP)
+        canvas.drawRect(0f, y0, width, y1, paint)
+    }
+
+    private fun font(size: Float, bold: Boolean) {
+        paint.textSize = size
+        paint.typeface = if (bold) Typeface.DEFAULT_BOLD else Typeface.DEFAULT
+    }
+
+    override fun text(text: String, x: Float, y: Float, size: Float, color: Int, bold: Boolean, center: Boolean) {
+        brush(color)
+        font(size, bold)
+        paint.textAlign = if (center) Paint.Align.CENTER else Paint.Align.LEFT
+        canvas.drawText(text, x, y - (paint.ascent() + paint.descent()) / 2, paint)
+    }
+
+    override fun measure(text: String, size: Float, bold: Boolean): Float {
+        font(size, bold)
+        return paint.measureText(text)
+    }
+}
+
+/** Превращает схемы, рисунки и фильтры в JPEG. */
+object Pictures {
+    private fun jpeg(bitmap: Bitmap) =
+        ByteArrayOutputStream().also { bitmap.compress(Bitmap.CompressFormat.JPEG, 92, it) }.toByteArray()
+
+    fun diagram(diagram: Diagrams.Diagram): ByteArray {
+        val painter = NativePainter()
+        val layout = Diagrams.layout(diagram) { text, size, bold -> painter.measure(text, size, bold) }
+        val width = Diagrams.WIDTH.toInt()
+        val height = layout.height.toInt()
+        val bitmap = Bitmap.createBitmap(width, height, Bitmap.Config.ARGB_8888)
+        layout.paint(painter.on(Canvas(bitmap), width.toFloat(), height.toFloat()))
+        return jpeg(bitmap)
+    }
+
+    fun art(description: String): ByteArray {
+        val side = Art.SIZE.toInt()
+        val bitmap = Bitmap.createBitmap(side, side, Bitmap.Config.ARGB_8888)
+        val painter = NativePainter().on(Canvas(bitmap), Art.SIZE, Art.SIZE)
+        Art.draw(painter, description, System.nanoTime().toInt())
+        return jpeg(bitmap)
+    }
+
+    /** Картинка из интернета может быть PNG или WEBP, а чат хранит JPEG. */
+    fun reencode(raw: ByteArray): ByteArray {
+        val bitmap = BitmapFactory.decodeByteArray(raw, 0, raw.size) ?: error("Картинка повреждена")
+        return jpeg(bitmap)
+    }
+
+    fun filter(source: Bitmap, op: Filters.Op): Bitmap {
+        val w = source.width
+        val h = source.height
+        val pixels = IntArray(w * h)
+        source.getPixels(pixels, 0, w, 0, 0, w, h)
+        val out = Filters.apply(Filters.Image(w, h, pixels), op)
+        return Bitmap.createBitmap(out.pixels, out.width, out.height, Bitmap.Config.ARGB_8888)
+    }
+
+    fun edit(path: String, ops: List<Filters.Op>, caption: String?): ByteArray {
+        var bitmap = BitmapFactory.decodeFile(path) ?: error("Не удалось открыть фото.")
+        ops.forEach { bitmap = filter(bitmap, it) }
+        if (caption != null) bitmap = label(bitmap, caption)
+        return jpeg(bitmap)
+    }
+
+    private fun label(source: Bitmap, text: String): Bitmap {
+        val bitmap = source.copy(Bitmap.Config.ARGB_8888, true)
+        val w = bitmap.width.toFloat()
+        val h = bitmap.height.toFloat()
+        val painter = NativePainter().on(Canvas(bitmap), w, h)
+        val size = (w / 16f).coerceAtLeast(18f)
+        val lines = Diagrams.wrap(text, size, true, w * 0.9f) { t, s, b -> painter.measure(t, s, b) }
+        val top = h - lines.size * size * 1.25f - size * 0.6f
+        painter.rect(0f, top, w, h - top, argb(0xFF000000).alpha(0.55f))
+        lines.forEachIndexed { i, line -> painter.text(line, w / 2, top + size * (0.95f + i * 1.25f), size, -1, bold = true) }
+        return bitmap
+    }
+
+    /** Копия в галерею телефона. Разрешения не нужны начиная с Android 10. */
+    fun save(context: Context, path: String): Boolean = Build.VERSION.SDK_INT >= 29 && runCatching {
+        val values = ContentValues().apply {
+            put(MediaStore.MediaColumns.DISPLAY_NAME, "JAI_" + File(path).name)
+            put(MediaStore.MediaColumns.MIME_TYPE, "image/jpeg")
+            put(MediaStore.MediaColumns.RELATIVE_PATH, "Pictures/JAI")
+        }
+        val resolver = context.contentResolver
+        val uri = resolver.insert(MediaStore.Images.Media.EXTERNAL_CONTENT_URI, values) ?: return false
+        resolver.openOutputStream(uri)!!.use { out -> File(path).inputStream().use { it.copyTo(out) } }
+        true
+    }.getOrDefault(false)
+}
+EOF
+
 cat << 'EOF' > "$PKG/Design.kt"
 package com.example.agent
 
@@ -4057,14 +5855,26 @@ import androidx.compose.ui.unit.sp
 import kotlinx.coroutines.launch
 import kotlin.math.sin
 
-val Violet = Color(0xFF7C5CFF)
-val Cyan = Color(0xFF22C3E6)
-val Accent = Brush.linearGradient(listOf(Violet, Cyan))
+private val PALETTES = listOf(
+    Color(0xFF7C5CFF) to Color(0xFF22C3E6),  // космос
+    Color(0xFFA34DFF) to Color(0xFFFF5CA8),  // галактика
+    Color(0xFF5B7CFF) to Color(0xFFFFB86B),  // Млечный путь
+    Color(0xFF0FA989) to Color(0xFF5B8CFF)   // молекулы
+)
+private var skinNow by mutableIntStateOf(0)
+
+val Violet: Color get() = PALETTES[skinNow].first
+val Cyan: Color get() = PALETTES[skinNow].second
+val Accent: Brush get() = Brush.linearGradient(listOf(Violet, Cyan))
 
 @Composable
-fun AgentTheme(dark: Boolean, content: @Composable () -> Unit) {
+fun AgentTheme(dark: Boolean, skin: Int, content: @Composable () -> Unit) {
+    remember(skin) { skin.coerceIn(0, PALETTES.lastIndex).also { skinNow = it } }
     val colors = if (dark)
-        darkColorScheme(primary = Violet, secondary = Cyan, background = Color(0xFF090B14), surface = Color(0xFF151829))
+        darkColorScheme(
+            primary = Violet, secondary = Cyan, background = Color(0xFF090B14),
+            surface = listOf(Color(0xFF151829), Color(0xFF1C1433), Color(0xFF111A30), Color(0xFF0F2229))[skinNow]
+        )
     else
         lightColorScheme(primary = Violet, secondary = Cyan, background = Color(0xFFF5F6FD), surface = Color.White)
     MaterialTheme(colorScheme = colors, content = content)
@@ -4203,6 +6013,16 @@ fun MediaViewer(path: String, onClose: () -> Unit) {
     Dialog(onDismissRequest = onClose, properties = DialogProperties(usePlatformDefaultWidth = false)) {
         Box(Modifier.fillMaxSize().background(Color.Black)) {
             if (isImage(path)) Zoomable(path) else VideoPlayer(path)
+            if (isImage(path) && android.os.Build.VERSION.SDK_INT >= 29) {
+                val context = androidx.compose.ui.platform.LocalContext.current
+                var result by remember { mutableStateOf("💾 Сохранить в галерею") }
+                Button(
+                    onClick = {
+                        result = if (Pictures.save(context, path)) "✓ Сохранено в Pictures/JAI" else "Не удалось сохранить"
+                    },
+                    modifier = Modifier.align(Alignment.BottomCenter).navigationBarsPadding().padding(16.dp)
+                ) { Text(result) }
+            }
             Box(Modifier.align(Alignment.TopEnd).statusBarsPadding().padding(12.dp)) {
                 GlowButton("✕", filled = true, onClick = onClose)
             }
@@ -4299,6 +6119,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.window.Dialog
 import androidx.compose.ui.window.DialogProperties
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import android.graphics.Canvas as NativeCanvas
 import android.graphics.ColorMatrix as NativeMatrix
@@ -4359,7 +6180,7 @@ private fun load(context: Context, uri: Uri): Bitmap? = runCatching {
     BitmapFactory.decodeByteArray(bytes, 0, bytes.size)
 }.getOrNull()
 
-/** Редактор перед отправкой: поворот, свет, обрезка, красный маркер. */
+/** Редактор перед отправкой: фильтры, поворот, свет, обрезка, красный маркер. */
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun PhotoEditor(uri: Uri, onSend: (ByteArray) -> Unit, onClose: () -> Unit) {
@@ -4372,12 +6193,16 @@ fun PhotoEditor(uri: Uri, onSend: (ByteArray) -> Unit, onClose: () -> Unit) {
     var saturation by remember { mutableFloatStateOf(1f) }
     var crop by remember { mutableStateOf(FULL) }
     var strokes by remember { mutableStateOf<List<List<Offset>>>(emptyList()) }
+    var original by remember { mutableStateOf<Bitmap?>(null) }
+    var working by remember { mutableStateOf(false) }
+    val scope = rememberCoroutineScope()
 
     val configuration = LocalConfiguration.current
     val wide = configuration.screenWidthDp > configuration.screenHeightDp
 
     LaunchedEffect(uri) {
         bitmap = withContext(Dispatchers.IO) { load(context, uri) }
+        original = bitmap
         failed = bitmap == null
     }
 
@@ -4387,6 +6212,20 @@ fun PhotoEditor(uri: Uri, onSend: (ByteArray) -> Unit, onClose: () -> Unit) {
         saturation = 1f
         crop = FULL
         strokes = emptyList()
+        bitmap = original
+    }
+
+    fun filter(op: Filters.Op) {
+        val b = bitmap ?: return
+        if (working) return
+        working = true
+        val marked = bake(b, NativeMatrix(), strokes, crop)
+        scope.launch {
+            bitmap = withContext(Dispatchers.Default) { Pictures.filter(marked, op) }
+            strokes = emptyList()
+            crop = FULL
+            working = false
+        }
     }
 
     fun transform(change: NativeTransform.() -> Unit) {
@@ -4435,15 +6274,15 @@ fun PhotoEditor(uri: Uri, onSend: (ByteArray) -> Unit, onClose: () -> Unit) {
                             }
                             detectDragGestures(onDragStart = {
                                 start = local(it)
-                                if (tab == 3) strokes = strokes + listOf(listOf(start))
+                                if (tab == 4) strokes = strokes + listOf(listOf(start))
                             }) { change, _ ->
                                 val p = local(change.position)
-                                if (tab == 2) crop = Rect(
+                                if (tab == 3) crop = Rect(
                                     minOf(start.x, p.x), minOf(start.y, p.y),
                                     maxOf(start.x, p.x).coerceAtLeast(minOf(start.x, p.x) + 0.05f),
                                     maxOf(start.y, p.y).coerceAtLeast(minOf(start.y, p.y) + 0.05f)
                                 )
-                                if (tab == 3 && strokes.isNotEmpty())
+                                if (tab == 4 && strokes.isNotEmpty())
                                     strokes = strokes.dropLast(1) + listOf(strokes.last() + p)
                             }
                         }
@@ -4477,12 +6316,12 @@ fun PhotoEditor(uri: Uri, onSend: (ByteArray) -> Unit, onClose: () -> Unit) {
             }
             val tools: @Composable () -> Unit = {
             when (tab) {
-                0 -> Row(Modifier.horizontalScroll(rememberScrollState()), Arrangement.spacedBy(8.dp)) {
+                1 -> Row(Modifier.horizontalScroll(rememberScrollState()), Arrangement.spacedBy(8.dp)) {
                     OutlinedButton(onClick = { transform { postRotate(-90f) } }) { Text("⟲ 90°") }
                     OutlinedButton(onClick = { transform { postRotate(90f) } }) { Text("⟳ 90°") }
                     OutlinedButton(onClick = { transform { postScale(-1f, 1f) } }) { Text("⇋ Отразить") }
                 }
-                1 -> Column {
+                2 -> Column {
                     Text("Яркость", color = Color.White)
                     Slider(light, { light = it }, valueRange = -0.4f..0.4f)
                     Text("Контраст", color = Color.White)
@@ -4490,11 +6329,22 @@ fun PhotoEditor(uri: Uri, onSend: (ByteArray) -> Unit, onClose: () -> Unit) {
                     Text("Насыщенность", color = Color.White)
                     Slider(saturation, { saturation = it }, valueRange = 0f..2f)
                 }
-                2 -> Text("Проведите пальцем по фото, чтобы выделить нужную часть", color = Color.White)
-                else -> Text("Обведите то, на что Джарвису обратить внимание", color = Color.White)
+                3 -> Text("Проведите пальцем по фото, чтобы выделить нужную часть", color = Color.White)
+                4 -> Text("Обведите то, на что Джарвису обратить внимание", color = Color.White)
+                else -> Column {
+                    if (working) LinearProgressIndicator(Modifier.fillMaxWidth())
+                    Row(Modifier.horizontalScroll(rememberScrollState()), Arrangement.spacedBy(8.dp)) {
+                        // Повороты и отражение есть на вкладке «Поворот»
+                        Filters.Op.values().filterNot { it.name.startsWith("ROTATE") || it == Filters.Op.FLIP }.forEach { op ->
+                            OutlinedButton(onClick = { filter(op) }, enabled = !working) {
+                                Text(op.title.replaceFirstChar { it.uppercase() })
+                            }
+                        }
+                    }
+                }
             }
             Row(Modifier.padding(top = 8.dp).horizontalScroll(rememberScrollState()), Arrangement.spacedBy(8.dp)) {
-                listOf("Поворот", "Свет", "Обрезка", "Маркер").forEachIndexed { i, title ->
+                listOf("Фильтры", "Поворот", "Свет", "Обрезка", "Маркер").forEachIndexed { i, title ->
                     FilterChip(tab == i, { tab = i }, { Text(title, color = Color.White) })
                 }
             }
